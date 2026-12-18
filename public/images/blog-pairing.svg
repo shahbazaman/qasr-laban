@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Pistachio &amp; Caramel Pairing placeholder">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#d9f99d"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#3f6212" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#pg)"/>
+  <rect width="960" height="600" fill="url(#dots)"/>
+  <circle cx="480" cy="264" r="144" fill="#ffffff" fill-opacity="0.58"/>
+  <path d="M480 198 L490 254 L546 264 L490 274 L480 330 L470 274 L414 264 L470 254 Z" fill="#3f6212" fill-opacity="0.88"/>
+  <text x="480" y="462" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="800" fill="#3f6212" letter-spacing="1.6">PISTACHIO &amp; CARAMEL PAIRING</text>
+  <text x="480" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#3f6212" fill-opacity="0.6" letter-spacing="1.2">PHOTO PLACEHOLDER · 16:10</text>
+</svg>

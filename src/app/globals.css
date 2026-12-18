@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+ * Design Tokens — captured from https://www.feellaban.com/ (Phase 1)
+ * Brand palette pivoted to pure royal blue (#015de6) + white (#ffffff).
+ * Fonts loaded via next/font/google in src/app/layout.tsx.
+ * ============================================================================ */
+@theme {
+  /* Colors */
+  --color-brand: #015de6;
+  --color-brand-deep: #0046b0;
+  --color-brand-soft: #e8f1ff;
+  --color-brand-tint: #cfe2ff;
+  --color-ink: #015de6;
+  --color-muted: #015de6;
+  --color-paper: #ffffff;
+  --color-white: #ffffff;
+  --color-line: rgba(1, 93, 230, 0.3);
+  --color-line-soft: rgba(1, 93, 230, 0.2);
+
+  /* Semantic form & feedback colors (WCAG AA checked) */
+  --color-danger-bg: #fef2f2;
+  --color-danger: #dc2626;
+  --color-danger-deep: #b91c1c;
+  --color-success-bg: #ecfdf5;
+  --color-success: #047857;
+  --color-success-deep: #065f46;
+
+  /* Typography */
+  --font-display: var(--font-big-shoulders), 'Big Shoulders Display', Arial, sans-serif;
+  --font-sans: var(--font-public-sans), 'Public Sans', Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-bricolage), 'Bricolage Grotesque', Arial, sans-serif;
+
+  /* Container */
+  --container-7xl: 80rem;
+
+  /* Motion easings */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+:root {
+  color-scheme: light;
+  --color-brand: #015de6;
+  --color-brand-deep: #0046b0;
+  --color-paper: #ffffff;
+  --color-line: rgba(1, 93, 230, 0.3);
+  --color-line-soft: rgba(1, 93, 230, 0.2);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-brand);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-brand);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom selection */
+::selection {
+  background-color: #015de6;
+  color: #ffffff;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #015de6;
+  outline-offset: 3px;
+}
+
+.on-blue :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Typography helpers */
+.font-display-cond {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.text-outline-blue {
+  color: transparent;
+  -webkit-text-stroke: 2px #015de6;
+}
+
+.text-outline-blue-thin {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #015de6;
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+/* Subtle hero grid tile overlay */
+.bg-laban-grid {
+  background-image:
+    linear-gradient(to right, rgba(1, 93, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 93, 230, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ============================================================================
+ * Keyframe Animations
+ * ============================================================================ */
+@keyframes star-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes star-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-exit {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-105%);
+  }
+}
+
+.animate-star-cw {
+  animation: star-cw 10.9s linear infinite;
+}
+
+.animate-star-ccw {
+  animation: star-ccw 10.9s linear infinite;
+}
+
+.animate-rise {
+  animation: rise 0.9s var(--ease-out-expo) both;
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom 1.8s var(--ease-out-expo) both;
+}
+
+.animate-page-in {
+  animation: page-in 0.45s var(--ease-out-expo) both;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 32s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.animate-orbit {
+  animation: orbit-spin 12s linear infinite;
+}
+
+.animate-preloader-exit {
+  animation: preloader-exit 0.85s var(--ease-out-expo) forwards;
+}
+
+/* Header link sliding underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Scrollbar polish for filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide browser native search cancel button where custom clear button is shown */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Lenis helper rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-star-cw,
+  .animate-star-ccw,
+  .animate-rise,
+  .animate-hero-zoom,
+  .animate-page-in,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-orbit,
+  .animate-preloader-exit {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

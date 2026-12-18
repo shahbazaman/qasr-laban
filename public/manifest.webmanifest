@@ -1,0 +1,21 @@
+{
+  "name": "Laban House",
+  "short_name": "Laban House",
+  "description": "Creamy laban desserts, layered puddings, rich cakes, and thick shakes. Design-study clone built with Next.js.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#015de6",
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

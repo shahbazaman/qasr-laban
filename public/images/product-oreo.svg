@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Cookies &amp; Cream placeholder">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#f0f6ff"/>
+      <stop offset="100%" stop-color="#cfe2ff"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="295" r="205" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M98 118 L105 136 L123 143 L105 150 L98 168 L91 150 L73 143 L91 136 Z" fill="#015de6" fill-opacity="0.18"/>
+  <circle cx="500" cy="130" r="9" fill="#015de6" fill-opacity="0.15"/>
+  <g transform="translate(195,165)">
+             <ellipse cx="105" cy="215" rx="95" ry="20" fill="#015de6" fill-opacity="0.1"/>
+             <rect x="20" y="55" width="170" height="152" rx="34" fill="#ffffff" stroke="#015de6" stroke-opacity="0.26" stroke-width="2.5"/>
+             <path d="M32 110 Q105 90 178 110 L178 180 Q178 196 160 196 L50 196 Q32 196 32 180 Z" fill="#334155"/>
+             <rect x="32" y="138" width="146" height="24" fill="#94a3b8" fill-opacity="0.85"/>
+             <ellipse cx="105" cy="55" rx="86" ry="24" fill="#fffaf0" stroke="#015de6" stroke-opacity="0.22" stroke-width="2"/>
+             <path d="M46 52 Q105 -2 164 52 Z" fill="#ffffff" stroke="#015de6" stroke-opacity="0.18"/>
+             <circle cx="105" cy="150" r="18" fill="#015de6" fill-opacity="0.9"/>
+             <path d="M105 138 L107.5 146 L116 146 L109 151 L111.5 159 L105 154 L98.5 159 L101 151 L94 146 L102.5 146 Z" fill="#ffffff"/>
+           </g>
+  <text x="300" y="518" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#015de6" fill-opacity="0.6" letter-spacing="2">KOSHARI</text>
+  <text x="300" y="544" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#015de6" fill-opacity="0.48" letter-spacing="1.4">PLACEHOLDER · 1:1</text>
+</svg>

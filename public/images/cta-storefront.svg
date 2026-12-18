@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 925" width="1440" height="925" role="img" aria-label="Flagship storefront dusk placeholder">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#015de6"/>
+      <stop offset="48%" stop-color="#0b67ee"/>
+      <stop offset="72%" stop-color="#0a46a8"/>
+      <stop offset="100%" stop-color="#041e4d"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#015de6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="925" fill="url(#sky)"/>
+  <!-- Subtle glowing horizon -->
+  <ellipse cx="720" cy="540" rx="760" ry="260" fill="url(#glow)"/>
+  <!-- Architectural storefront silhouette -->
+  <g opacity="0.26">
+    <rect x="110" y="555" width="1220" height="295" rx="22" fill="#083685" stroke="#bfdbfe" stroke-width="1.5"/>
+    <rect x="140" y="585" width="1160" height="62" rx="10" fill="#015de6" stroke="#ffffff" stroke-opacity="0.5"/>
+    <!-- Awning stripes -->
+    <rect x="145" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="193" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="241" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="289" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="337" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="385" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="433" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="481" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="529" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="577" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="625" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="673" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="721" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="769" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="817" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="865" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="913" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="961" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1009" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1057" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1105" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1153" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1201" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/><rect x="1249" y="585" width="24" height="62" fill="#ffffff" fill-opacity="0.16"/>
+    <!-- Warm glass windows -->
+    <rect x="165" y="675" width="250" height="175" rx="14" fill="#dbeafe" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35"/>
+    <rect x="445" y="675" width="250" height="175" rx="14" fill="#dbeafe" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35"/>
+    <rect x="745" y="675" width="250" height="175" rx="14" fill="#dbeafe" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35"/>
+    <rect x="1025" y="675" width="250" height="175" rx="14" fill="#dbeafe" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35"/>
+  </g>
+  <!-- Bottom scrim for legible footer nav -->
+  <rect x="0" y="680" width="1440" height="245" fill="url(#scrim)"/>
+  <defs>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#021840" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#011230" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <!-- Decorative starbursts -->
+  <g fill="#ffffff" fill-opacity="0.16">
+    <path d="M210 215 L218 242 L245 250 L218 258 L210 285 L202 258 L175 250 L202 242 Z"/>
+    <path d="M1230 165 L1236 184 L1255 190 L1236 196 L1230 215 L1224 196 L1205 190 L1224 184 Z"/>
+    <circle cx="315" cy="360" r="6"/>
+    <circle cx="1140" cy="325" r="8"/>
+  </g>
+</svg>
