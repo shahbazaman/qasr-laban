@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const referenceId = `LH-${Date.now().toString(36).toUpperCase()}`;
+    const referenceId = `FL-${Date.now().toString(36).toUpperCase()}`;
 
     // Safe serverless stub — wire real email/CRM integrations behind env vars.
     if (process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL) {

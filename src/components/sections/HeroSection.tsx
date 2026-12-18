@@ -1,61 +1,48 @@
 import Image from 'next/image';
 import { PillButton } from '@/components/ui/PillButton';
+import { SplitHeading } from '@/components/motion/SplitHeading';
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-white bg-laban-grid pt-24 pb-8 lg:min-h-[700px] lg:pt-24 lg:pb-10">
-      {/* Warm subtle ambient top-right glow matching studio hero */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-[520px] w-[520px] rounded-full bg-[#f2dcc6]/35 blur-3xl"
-      />
-
-      {/* Seamless full-bleed desktop visual */}
-      <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-0">
+    <section className="relative isolate flex h-[clamp(580px,100svh,720px)] overflow-hidden bg-paper md:h-[clamp(640px,100svh,820px)] lg:h-[clamp(560px,100svh,800px)]">
+      {/* Real hero photo */}
+      <div className="absolute inset-x-0 top-0 -z-20 h-3/4 lg:inset-0 lg:h-auto">
         <Image
-          src="/images/hero.svg"
-          alt="Creamy pistachio shake, signature dessert jar, and mango pudding placeholder visual"
+          src="/images/real/hero.png"
+          alt="Feel Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
           fill
           priority
           sizes="100vw"
-          className="animate-hero-zoom object-cover object-right"
+          className="object-cover object-[62%_center] motion-safe:animate-hero-zoom lg:object-[2.5%_center]"
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col items-stretch px-5 md:px-10 lg:min-h-[600px] lg:flex-row lg:items-center lg:gap-10">
-        {/* Centered mobile/tablet visual */}
-        <div className="relative -mx-5 mb-4 aspect-[820/520] w-[calc(100%+2.5rem)] overflow-hidden md:-mx-10 md:w-[calc(100%+5rem)] lg:hidden">
-          <Image
-            src="/images/hero-mobile.svg"
-            alt="Creamy pistachio shake, signature dessert jar, and mango pudding placeholder visual"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 820px"
-            className="animate-hero-zoom object-contain object-center"
-          />
-        </div>
+      {/* Subtle royal-blue wash + desktop left scrim */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(1,93,230,0.05)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 -z-10 hidden w-[60%] bg-gradient-to-r from-white/90 via-white/60 to-transparent lg:block"
+      />
 
-        {/* Left Text Column */}
-        <div className="relative z-10 max-w-[580px] animate-rise">
-          <h1
-            className="font-display-cond leading-[1.02] text-brand lg:leading-[1.06]"
-            style={{
-              fontSize: 'clamp(3rem, 7.2vw, 6rem)',
-            }}
-          >
-            India&apos;s
-            <br className="hidden lg:block" /> Favourite
-            <br /> Laban
-          </h1>
-          <p className="mt-5 max-w-[440px] text-[18px] leading-[1.55] font-medium text-brand/90 md:text-[20px]">
-            Creamy puddings, rich soaked cakes, and cold-spun thick shakes crafted fresh for joyful
-            sharing every day.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <PillButton href="/franchise#enquiry" variant="blue">
-              Enquire Now
-            </PillButton>
-          </div>
+      {/* Bottom-aligned left text column */}
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col justify-end px-5 pb-10 md:px-10 md:pb-[71px] lg:px-[72px]">
+        <SplitHeading
+          as="h1"
+          immediate
+          maxLgInlineFirstTwo
+          lines={[["India's"], ['Favourite'], ['Laban']]}
+          srOnlyText="India's Favourite Laban"
+          className="font-display font-black text-[length:calc((100vw-2.5rem)/7.2)] leading-[1.05] text-brand uppercase md:text-[length:min(calc((100vw-5rem)/7.2),6rem)] lg:text-[clamp(2.625rem,7.5vw,6rem)] lg:leading-[1.2]"
+        />
+
+        <p className="mt-6 max-w-[440px] text-[18px] leading-[1.5] font-medium text-ink md:text-[20px]">
+          Creamy puddings, rich cakes and thick shakes. There&apos;s always room for a little more.
+        </p>
+
+        <div className="mt-[26px] [animation-delay:500ms] motion-safe:animate-rise">
+          <PillButton href="/contact" variant="blue" className="w-[158px]">
+            Enquire Now
+          </PillButton>
         </div>
       </div>
     </section>

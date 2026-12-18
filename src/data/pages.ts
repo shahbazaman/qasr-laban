@@ -1,18 +1,14 @@
 export const HOME_STATS = [
-  { value: '90+', label: 'Outlets' },
-  { value: '60+', label: 'Cities' },
-  { value: '27', label: 'Signature Products' },
+  { value: 90, suffix: '+', label: 'Outlets' },
+  { value: 60, suffix: '+', label: 'Cities' },
+  { value: 26, suffix: '', label: 'Signature Products' },
 ] as const;
 
 export const STORY_MANIFESTO = {
   eyebrow: 'Our Story',
-  statementBeforePill1: 'Born in 2025 with a love for',
-  statementBetween12: 'modern Egyptian milk desserts, we craft chilled creams,',
-  statementBetween23: 'layered sponges, and thick shakes tuned',
-  statementAfterPill3: 'for joyful sharing every single day.',
   paragraphs: [
-    'What started as a focused dessert kitchen quickly grew into a high-energy counter concept celebrated for clean presentation, balanced sweetness, and unmistakable cobalt-and-white energy.',
-    'Every recipe is standardized around fresh dairy bases, bold texture contrast, and thoughtful pairings — so whether you visit your neighbourhood outlet or a new city flagship, the first spoonful feels just as memorable.',
+    'We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
+    'Today, our menu brings together dessert traditions from different parts of the world, alongside the signature creations that made Feel Laban a favourite in the first place.',
   ],
   ctaLabel: 'Read Our Story',
   ctaHref: '/about-us',
@@ -20,22 +16,22 @@ export const STORY_MANIFESTO = {
 
 export const LABAN_INTRO = {
   heading: 'What is Laban?',
-  body: 'A celebrated family of chilled, creamy desserts rooted in Egyptian and Levantine milk traditions — reimagined with light whipped layers, tender soaked sponges, vibrant fruit compotes, roasted nut creams, and crisp golden crunch.',
+  body: 'Laban has long been part of Middle Eastern food culture. Its rich, creamy character makes it a perfect base for layered desserts, indulgent cakes and delicious combinations of chocolate, pistachio and fruit.',
   cards: [
     {
       number: '01',
       title: 'Our Purpose',
-      body: 'To turn everyday dessert cravings into bright, shareable moments built around freshness and craft.',
+      body: "Life has its sweet moments. We're here to make them even sweeter.",
     },
     {
       number: '02',
       title: 'Our Mission',
-      body: 'To deliver consistent, thoughtfully balanced milk desserts and shakes with speed, warmth, and precision in every outlet.',
+      body: "To bring you the very best of dessert, with no compromise on taste or quality. From the ingredients we choose to the new flavours we're bringing on, there's always more to look forward to at Feel Laban.",
     },
     {
       number: '03',
       title: 'Our Vision',
-      body: 'To become the most loved modern laban dessert brand — starting in India and expanding confidently to global neighbourhoods.',
+      body: "To become the world's favourite laban brand, making Feel Laban a name the world associates with great desserts.",
     },
   ],
   pillarsLabel: 'Our Pillars',
@@ -43,32 +39,32 @@ export const LABAN_INTRO = {
 } as const;
 
 export const DIFFERENTIATORS = {
-  eyebrow: 'What Makes Us Different?',
-  heading: 'One Familiar Taste, Reimagined',
+  eyebrow: 'What makes Feel Laban different?',
+  heading: 'ONE FAMILIAR TASTE, REIMAGINED',
   subtitle:
-    'Built around clean cold-chain craft, unmistakable visual energy, and flavours designed to delight from the very first spoon.',
-  image: '/images/differentiator.svg',
-  imageAlt: 'Signature craft dessert visual placeholder',
+    'We bring the creamy taste of laban into a range of desserts, exploring new recipes and flavour combinations with every addition to our menu.',
+  image: '/images/real/differentiator.png',
+  imageAlt: 'A smiling guest holding a Feel Laban chocolate and strawberry bowl',
   items: [
     {
       number: '01',
       title: 'Made for the Indian Palate',
-      body: 'Calibrated sweetness paired with comforting notes of mango, pistachio, cocoa, and caramel.',
+      body: 'We develop our own recipes around the flavours India loves most — mango, pistachio, rich chocolate and smooth caramel.',
     },
     {
       number: '02',
       title: 'The Same in Every Outlet',
-      body: 'Centralized recipes and portion controls keep cream texture and balance identical city to city.',
+      body: 'Standardized preparation guidelines keep the taste, creaminess, and presentation identical across every city.',
     },
     {
       number: '03',
-      title: 'Pairings Built Around Cream',
-      body: 'Every crisp pastry layer, fruit glaze, and nut drizzle complements a chilled silky base.',
+      title: 'Pairings Built Around a Creamy Base',
+      body: 'Every crisp pastry layer, fruit compote and chocolate drizzle complements our signature chilled laban base.',
     },
     {
       number: '04',
       title: 'Made to Be Shared',
-      body: 'Generous bowls, neat takeaway cups, and lively counter energy built for families and friends.',
+      body: 'Generous layered bowls, neat jars and thick shakes crafted for friends, families and late-night cravings.',
     },
   ],
 } as const;
@@ -76,33 +72,33 @@ export const DIFFERENTIATORS = {
 export const ABOUT_CONTENT = {
   heroEyebrow: 'Our Story',
   heroTitle: 'About Us',
-  heroSubtitle: 'Creamy traditions reimagined for modern dessert lovers across cities.',
-  blockquote: 'India’s favourite laban today. The world’s favourite tomorrow.',
-  narrativeTitle: 'From a bold dessert idea to 90+ vibrant outlets',
+  heroSubtitle: 'Egyptian dessert traditions reimagined for dessert lovers across India and beyond.',
+  blockquote: "India's favourite laban today. The world's favourite tomorrow.",
+  narrativeTitle: 'Born in India in 2025, growing across 60+ cities',
   narrativeParagraphs: [
-    'Laban House launched with a simple belief: desserts should feel indulgent without feeling heavy. By refining classic Middle Eastern chilled milk recipes for Indian tastes, we created a menu guests return to week after week.',
-    'Today our growing network spans 60+ cities, supported by dedicated central kitchens, streamlined counter workflows, and a passionate team committed to serving chilled layers with warmth and consistency.',
+    'Feel Laban was born in India in 2025, when a group of friends set out to share their love for Egyptian desserts with people across the country. We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
+    'Today our growing network spans 90+ outlets across 60+ cities, with 100+ signed outlets and a 400+ strong team committed to consistency, freshness and joyful counter service.',
   ],
   metrics: [
     { value: '90+', label: 'Open Outlets' },
     { value: '60+', label: 'Cities Reached' },
-    { value: '100+', label: 'Signed Locations' },
+    { value: '100+', label: 'Signed Outlets' },
     { value: '400+', label: 'Team Members' },
   ],
   possibilitiesTitle: 'One Concept. Endless Possibilities.',
   possibilitiesBody:
-    'From compact high-street kiosks to spacious flagship dessert lounges, our modular menu and vibrant cobalt identity adapt cleanly to malls, university corridors, and bustling evening avenues.',
+    'From compact high-street counters to vibrant flagship dessert lounges, our modular menu and bold royal-blue identity adapt effortlessly to malls, university corridors, and evening avenues.',
   moreWaysTitle: 'More Ways to Enjoy What You Love',
   moreWaysBody:
-    'Our R&D kitchen continually tests seasonal fruit specials, lighter sugar-conscious cream bases, and festive sharing boxes so the menu stays fresh all year.',
-  whyHeading: 'Why Laban House?',
+    'Our kitchen continuously explores new flavours, seasonal fruit creations, and upcoming sugar-free options so there is always something fresh waiting at Feel Laban.',
+  whyHeading: 'Why Feel Laban?',
   whyPoints: [
     'Distinctive, high-recall royal-blue and white retail identity',
-    'Standardized cold-chain recipes for zero kitchen guesswork',
-    'Fast-moving menu spanning bowls, cakes, crunch slabs, and thick shakes',
+    'Standardized recipes and ingredient standards across every outlet',
+    'High-velocity menu spanning cakes, layered puddings, Koshari bowls, and thick shakes',
     'Designed for both brisk takeaway queues and relaxed evening seating',
-    'Proven repeat demand across families, students, and late-night crowds',
-    'Continuous seasonal launches that keep social buzz active',
+    'Strong repeat demand across families, students, and late-night dessert crowds',
+    'Frequent seasonal launches that keep social energy high',
     'Dedicated launch training, design guidance, and operational support',
   ],
 } as const;

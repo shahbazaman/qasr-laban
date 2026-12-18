@@ -1,7 +1,7 @@
-import { SITE } from '@/data/site';
+import Image from 'next/image';
 import { cn } from '@/lib/cn';
-import { StarburstIcon } from './StarburstIcon';
 
+/** Exact logo cropping window from live captured markup (`h-[51px] w-12 overflow-hidden`). */
 export function BrandLogo({
   variant = 'blue',
   size = 'md',
@@ -11,39 +11,26 @@ export function BrandLogo({
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
-  const isWhite = variant === 'white';
+  const dims =
+    size === 'sm'
+      ? 'h-[40px] w-[38px]'
+      : size === 'lg'
+        ? 'h-[62px] w-[58px]'
+        : 'h-[51px] w-12';
 
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-2 select-none',
-        isWhite ? 'text-white' : 'text-brand',
-        className
-      )}
-    >
-      <span
+    <span className={cn('relative block shrink-0 overflow-hidden', dims, className)}>
+      <Image
+        src="/images/real/logo.png"
+        alt=""
+        width={144}
+        height={180}
         className={cn(
-          'inline-flex items-center justify-center rounded-full',
-          isWhite ? 'bg-white text-brand' : 'bg-brand text-white',
-          size === 'sm' && 'h-7 w-7',
-          size === 'md' && 'h-8 w-8',
-          size === 'lg' && 'h-11 w-11'
+          'absolute top-[-15.76%] left-[-8.33%] h-[137.25%] w-[116.67%] max-w-none object-contain',
+          variant === 'white' && 'brightness-0 invert'
         )}
-      >
-        <StarburstIcon size={size === 'lg' ? 24 : 18} className="animate-star-cw" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            'font-display-cond tracking-[0.02em]',
-            size === 'sm' && 'text-[19px]',
-            size === 'md' && 'text-[22px]',
-            size === 'lg' && 'text-[32px]'
-          )}
-        >
-          {SITE.name}
-        </span>
-      </span>
+        priority={size === 'md'}
+      />
     </span>
   );
 }

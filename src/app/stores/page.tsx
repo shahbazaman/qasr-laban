@@ -8,7 +8,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 export const metadata = buildPageMetadata({
   title: 'Our Locations',
   description:
-    'Find the nearest Laban House dessert outlet. Filter by region or search by city, area, or store name.',
+    'Find the nearest Feel Laban dessert outlet. Filter by region or search by city, area, or store name.',
   path: '/stores',
 });
 
@@ -22,16 +22,16 @@ export default function StoresPage() {
     <>
       <section className="on-blue relative flex min-h-[340px] items-end overflow-hidden bg-brand pt-36 pb-14 text-white md:min-h-[400px] md:pb-16">
         <Image
-          src="/images/stores-hero.svg"
-          alt="Storefront banner placeholder"
+          src="/images/real/cta-bg.jpg"
+          alt="Feel Laban storefront exterior"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#003382]/65 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#015de6]/85 via-[#015de6]/35 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 md:px-10">
           <Breadcrumbs

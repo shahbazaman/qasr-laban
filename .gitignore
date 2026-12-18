@@ -20,6 +20,9 @@ node_modules/
 # Vercel
 .vercel/
 
+# Raw reference captures (keep local only, do not push large zip exports)
+website details from chrome extention files/
+
 # Misc
 .DS_Store
 *.pem

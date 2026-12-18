@@ -5,37 +5,24 @@ import Image from 'next/image';
 import { STORY_MANIFESTO } from '@/data/pages';
 import { PillButton } from '@/components/ui/PillButton';
 
-interface Token {
-  type: 'word' | 'pill';
-  value: string;
-  src?: string;
-  alt?: string;
+interface StoryWordProps {
+  children: string;
+  active: boolean;
+  noColorDim?: boolean;
 }
 
-const TOKENS: Token[] = [
-  ...STORY_MANIFESTO.statementBeforePill1.split(' ').map((w) => ({ type: 'word' as const, value: w })),
-  {
-    type: 'pill',
-    value: 'pill-1',
-    src: '/images/story-hero-pill.svg',
-    alt: 'Creamy laban cup placeholder',
-  },
-  ...STORY_MANIFESTO.statementBetween12.split(' ').map((w) => ({ type: 'word' as const, value: w })),
-  {
-    type: 'pill',
-    value: 'pill-2',
-    src: '/images/story-mango.svg',
-    alt: 'Mango dessert cup placeholder',
-  },
-  ...STORY_MANIFESTO.statementBetween23.split(' ').map((w) => ({ type: 'word' as const, value: w })),
-  {
-    type: 'pill',
-    value: 'pill-3',
-    src: '/images/story-lotus.svg',
-    alt: 'Caramel shake placeholder',
-  },
-  ...STORY_MANIFESTO.statementAfterPill3.split(' ').map((w) => ({ type: 'word' as const, value: w })),
-];
+function StoryWord({ children, active, noColorDim = false }: StoryWordProps) {
+  return (
+    <span
+      className={`inline-block cursor-default transition-[translate,rotate,opacity,color] duration-300 ease-[var(--ease-out-expo)] will-change-transform hover:-translate-y-[0.1em] hover:-rotate-3 ${
+        noColorDim ? '' : 'hover:text-brand'
+      }`}
+      style={{ opacity: active ? 1 : 0.16 }}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function StoryManifesto() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -63,70 +50,96 @@ export function StoryManifesto() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const totalSteps = 29;
+  const isStepActive = (idx: number) => progress >= (idx / totalSteps) * 0.92;
+
   return (
-    <section ref={sectionRef} className="bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-        <p className="mb-6 text-xs font-bold tracking-[0.16em] text-brand uppercase md:text-center">
+    <section id="about-story" ref={sectionRef} className="overflow-x-clip bg-paper pt-8 pb-6 md:pt-12">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
+        <p className="mb-6 font-grotesque text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
           {STORY_MANIFESTO.eyebrow}
         </p>
 
-        <p
-          className="mx-auto max-w-5xl font-sans leading-[1.28] font-semibold tracking-[-0.02em] md:text-center"
-          style={{ fontSize: 'clamp(1.75rem, 3.6vw, 3.15rem)' }}
-        >
-          {TOKENS.map((tok, i) => {
-            const threshold = i / Math.max(1, TOKENS.length - 1);
-            const active = progress >= threshold * 0.9;
-
-            if (tok.type === 'pill' && tok.src) {
-              return (
-                <span
-                  key={tok.value}
-                  className="mx-2 inline-flex align-middle transition-all duration-500 ease-[var(--ease-spring)]"
-                  style={{
-                    transform: active ? 'scale(1)' : 'scale(0.86)',
-                    opacity: active ? 1 : 0.45,
-                  }}
-                >
-                  <Image
-                    src={tok.src}
-                    alt={tok.alt || ''}
-                    width={96}
-                    height={54}
-                    className="h-[0.82em] w-[1.65em] rounded-full border border-brand/25 object-cover shadow-sm"
-                  />
-                </span>
-              );
-            }
-
-            return (
-              <span
-                key={`${tok.value}-${i}`}
-                className="transition-colors duration-300"
-                style={{
-                  color: active ? '#015de6' : 'rgba(1, 93, 230, 0.22)',
-                }}
-              >
-                {tok.value}{' '}
-              </span>
-            );
-          })}
+        <p className="relative isolate max-w-[1113px] font-grotesque text-[clamp(1.625rem,3.75vw,3rem)] leading-[1.4] font-bold tracking-[-0.025em] text-brand">
+          <StoryWord active={isStepActive(0)}>Feel</StoryWord>{' '}
+          <StoryWord active={isStepActive(1)}>Laban</StoryWord>{' '}
+          <StoryWord active={isStepActive(2)}>was</StoryWord>{' '}
+          <StoryWord active={isStepActive(3)}>born</StoryWord>{' '}
+          <StoryWord active={isStepActive(4)}>in</StoryWord>{' '}
+          <StoryWord active={isStepActive(5)}>India</StoryWord>{' '}
+          <StoryWord active={isStepActive(6)}>in</StoryWord>{' '}
+          <StoryWord active={isStepActive(7)}>2025,</StoryWord>{' '}
+          <StoryWord active={isStepActive(8)}>when</StoryWord>{' '}
+          <span className="story-highlight">
+            <StoryWord active={isStepActive(9)} noColorDim>a</StoryWord>{' '}
+            <StoryWord active={isStepActive(10)} noColorDim>group</StoryWord>{' '}
+            <StoryWord active={isStepActive(11)} noColorDim>of</StoryWord>{' '}
+            <StoryWord active={isStepActive(12)} noColorDim>friends</StoryWord>
+          </span>{' '}
+          <span
+            className="group/pill relative inline-block h-[0.9em] w-[2.3em] overflow-hidden rounded-full align-[-0.08em] transition-[scale,rotate,opacity] duration-500 ease-[var(--ease-out-expo)] hover:z-10 hover:scale-[1.35] hover:rotate-6"
+            style={{ opacity: isStepActive(13) ? 1 : 0.2 }}
+          >
+            <Image
+              src="/images/real/hero.png"
+              alt="Feel Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
+              width={110}
+              height={43}
+              className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover/pill:scale-125"
+            />
+          </span>{' '}
+          <StoryWord active={isStepActive(14)}>set</StoryWord>{' '}
+          <StoryWord active={isStepActive(15)}>out</StoryWord>{' '}
+          <StoryWord active={isStepActive(16)}>to</StoryWord>{' '}
+          <StoryWord active={isStepActive(17)}>share</StoryWord>{' '}
+          <StoryWord active={isStepActive(18)}>their</StoryWord>{' '}
+          <StoryWord active={isStepActive(19)}>love</StoryWord>{' '}
+          <StoryWord active={isStepActive(20)}>for</StoryWord>{' '}
+          <span className="story-highlight">
+            <StoryWord active={isStepActive(21)} noColorDim>Egyptian</StoryWord>{' '}
+            <StoryWord active={isStepActive(22)} noColorDim>desserts</StoryWord>
+          </span>{' '}
+          <span
+            className="group/pill relative inline-block h-[0.9em] w-[2.3em] overflow-hidden rounded-full align-[-0.08em] transition-[scale,rotate,opacity] duration-500 ease-[var(--ease-out-expo)] hover:z-10 hover:scale-[1.35] hover:rotate-6"
+            style={{ opacity: isStepActive(23) ? 1 : 0.2 }}
+          >
+            <Image
+              src="/images/real/mango.jpg"
+              alt=""
+              width={110}
+              height={43}
+              className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover/pill:scale-125"
+            />
+          </span>{' '}
+          <StoryWord active={isStepActive(24)}>with</StoryWord>{' '}
+          <StoryWord active={isStepActive(25)}>people</StoryWord>{' '}
+          <StoryWord active={isStepActive(26)}>across</StoryWord>{' '}
+          <StoryWord active={isStepActive(27)}>the</StoryWord>{' '}
+          <StoryWord active={isStepActive(28)}>country.</StoryWord>{' '}
+          <span
+            className="group/pill relative inline-block h-[0.9em] w-[2.3em] overflow-hidden rounded-full align-[-0.08em] transition-[scale,rotate,opacity] duration-500 ease-[var(--ease-out-expo)] hover:z-10 hover:scale-[1.35] hover:rotate-6"
+            style={{ opacity: isStepActive(29) ? 1 : 0.2 }}
+          >
+            <Image
+              src="/images/real/lotus-shake.jpg"
+              alt=""
+              width={133}
+              height={52}
+              className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover/pill:scale-125"
+            />
+          </span>
         </p>
 
-        <div className="mt-14 border-t border-brand/25 pt-10">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
-            <div className="space-y-4 text-[16px] leading-relaxed text-brand/90 md:col-span-8 md:columns-2 md:gap-8 md:space-y-0">
-              {STORY_MANIFESTO.paragraphs.map((p, idx) => (
-                <p key={idx} className="break-inside-avoid">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <div className="flex md:col-span-4 md:justify-end">
-              <PillButton href={STORY_MANIFESTO.ctaHref} variant="blue">
-                {STORY_MANIFESTO.ctaLabel}
-              </PillButton>
-            </div>
+        <div className="mt-10 border-t border-line pt-8 lg:mt-12 lg:pt-10">
+          <div className="max-w-7xl space-y-5 font-grotesque text-[18px] leading-[1.6] font-medium text-pretty text-brand sm:text-[20px]">
+            {STORY_MANIFESTO.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-8">
+            <PillButton href={STORY_MANIFESTO.ctaHref} variant="blue" className="w-[170px]">
+              {STORY_MANIFESTO.ctaLabel}
+            </PillButton>
           </div>
         </div>
       </div>

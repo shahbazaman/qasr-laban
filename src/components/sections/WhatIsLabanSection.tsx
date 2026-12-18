@@ -1,58 +1,59 @@
+import Image from 'next/image';
 import { LABAN_INTRO } from '@/data/pages';
 import { RevealBlock } from '@/components/motion/RevealBlock';
 
 export function WhatIsLabanSection() {
   return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="mx-auto max-w-[1280px] space-y-5 px-5 md:px-10">
-        {/* Solid blue hero banner */}
+    <section id="about" className="overflow-x-clip bg-paper pt-10 pb-16 md:pb-24">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
+        {/* Solid Royal-Blue "What is Laban?" Banner */}
         <RevealBlock>
-          <div className="on-blue grid grid-cols-1 gap-6 rounded-3xl bg-brand p-8 text-white md:p-12 lg:grid-cols-12 lg:items-center">
-            <h2
-              className="font-display-cond leading-[1] text-white lg:col-span-5"
-              style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.5rem)' }}
-            >
+          <div className="on-blue grid gap-6 rounded-[28px] bg-brand p-8 text-white transition-[translate] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 md:p-12 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-14">
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none font-black uppercase">
               {LABAN_INTRO.heading}
             </h2>
-            <p className="text-[16px] leading-[1.65] text-white/95 md:text-[18px] lg:col-span-7">
+            <p className="font-grotesque text-[clamp(1.125rem,1.9vw,1.5rem)] leading-[1.45] font-bold tracking-[-0.01em] text-white">
               {LABAN_INTRO.body}
             </p>
           </div>
         </RevealBlock>
 
-        {/* Purpose / Mission / Vision */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {/* 01 Purpose / 02 Mission / 03 Vision */}
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {LABAN_INTRO.cards.map((card, i) => (
-            <RevealBlock key={card.number} delayMs={i * 70}>
-              <article className="group flex h-full flex-col justify-between rounded-3xl border border-brand/25 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_34px_rgba(1,93,230,0.08)] md:p-8">
-                <div>
-                  <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-brand/70 uppercase">
-                    <span>{card.number}</span>
-                    <span className="h-px w-6 bg-brand/30 transition-all group-hover:w-10 group-hover:bg-brand" />
-                  </span>
-                  <h3 className="font-display-cond mt-4 text-[26px] leading-tight text-brand lg:text-[34px]">
-                    {card.title}
-                  </h3>
-                </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-brand/85">{card.body}</p>
-              </article>
+            <RevealBlock key={card.number} delayMs={i * 70} className="h-full">
+              <div className="group flex h-full flex-col rounded-[28px] border border-line bg-white p-7 transition-[translate,border-color] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-brand md:p-8">
+                <span className="grid size-11 place-items-center rounded-full bg-brand font-display text-[16px] font-black text-white">
+                  {card.number}
+                </span>
+                <h2 className="mt-6 font-display text-[30px] leading-none font-extrabold text-brand uppercase lg:text-[34px]">
+                  {card.title}
+                </h2>
+                <p className="mt-4 text-[16px] leading-[1.6] text-muted">{card.body}</p>
+              </div>
             </RevealBlock>
           ))}
         </div>
 
-        {/* Our Pillars bar */}
-        <RevealBlock delayMs={120}>
-          <div className="flex flex-col gap-5 rounded-3xl border border-brand/25 bg-white px-7 py-6 md:px-9 lg:flex-row lg:items-center lg:justify-between">
-            <h3 className="font-display-cond shrink-0 text-2xl tracking-[0.04em] text-brand md:text-3xl">
+        {/* Our Pillars */}
+        <RevealBlock delayMs={120} className="mt-6">
+          <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-mist p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+            <h2 className="font-display text-[24px] font-extrabold text-brand uppercase">
               {LABAN_INTRO.pillarsLabel}
-            </h3>
-            <ul className="flex flex-wrap gap-2.5">
+            </h2>
+            <ul className="flex flex-wrap gap-3">
               {LABAN_INTRO.pillars.map((pillar) => (
-                <li
-                  key={pillar}
-                  className="rounded-full border border-brand/35 px-4 py-2 text-xs font-semibold tracking-[0.06em] text-brand uppercase transition-colors hover:border-brand hover:bg-brand hover:text-white md:text-[13px]"
-                >
-                  {pillar}
+                <li key={pillar}>
+                  <span className="group flex h-[31px] items-center gap-2 rounded-full border border-line bg-white px-[14px] text-[13px] font-bold text-brand transition-[translate,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-brand">
+                    {pillar}
+                    <Image
+                      src="/svg/dot.svg"
+                      alt=""
+                      width={6}
+                      height={6}
+                      className="size-1.5 shrink-0"
+                    />
+                  </span>
                 </li>
               ))}
             </ul>

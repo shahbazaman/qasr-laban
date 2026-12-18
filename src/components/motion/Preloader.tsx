@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { SITE } from '@/data/site';
-import { StarburstIcon } from '@/components/ui/StarburstIcon';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 /**
  * SVG wave intro preloader matching the live site's boot curtain.
@@ -41,8 +41,10 @@ export function Preloader() {
       }`}
     >
       <div className="flex flex-col items-center gap-4">
-        <StarburstIcon size={54} className="animate-star-cw text-white" />
-        <p className="font-display-cond text-5xl tracking-[0.04em] sm:text-6xl">{SITE.name}</p>
+        <BrandLogo variant="white" size="lg" />
+        <p className="font-display text-5xl font-black tracking-[0.04em] uppercase sm:text-6xl">
+          {SITE.name}
+        </p>
       </div>
       <svg
         viewBox="0 0 1440 120"

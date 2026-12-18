@@ -28,10 +28,10 @@ export const BLOG_POSTS: BlogPost[] = [
       'From chilled cultured-milk bases to golden pastry ribbons and roasted nut drizzles, here is why modern laban desserts became a crowd favourite.',
     readTime: '2 min read',
     publishedAt: '2026-08-14',
-    coverImage: '/images/blog-qashtutah.svg',
-    coverAlt: 'Guide to laban desserts placeholder image',
-    inlineImage: '/images/blog-pairing.svg',
-    inlineAlt: 'Pistachio and caramel pairing placeholder image',
+    coverImage: '/images/real/mango.jpg',
+    coverAlt: 'Mango layered laban dessert',
+    inlineImage: '/images/real/lotus-shake.jpg',
+    inlineAlt: 'Caramel thick shake pairing',
     featured: true,
     sections: [
       {

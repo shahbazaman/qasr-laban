@@ -13,7 +13,6 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 export function Header() {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const lastY = useRef(0);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -21,7 +20,6 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
       if (drawerOpen) {
         setHidden(false);
         return;
@@ -41,61 +39,68 @@ export function Header() {
     <>
       <header
         data-site-header
-        className={cn(
-          'fixed top-6 right-0 left-0 z-50 px-4 transition-all duration-500 ease-[var(--ease-out-expo)]',
-          hidden ? 'pointer-events-none -translate-y-[165%] opacity-0' : 'translate-y-0 opacity-100'
-        )}
+        className="fixed inset-x-0 top-6 z-50 flex justify-center px-4 motion-safe:animate-drop"
       >
         <div
           className={cn(
-            'mx-auto flex h-[68px] w-full max-w-[1040px] items-center justify-between gap-4 rounded-full border border-brand bg-white/95 pr-2.5 pl-5 backdrop-blur-md transition-shadow duration-300',
-            scrolled ? 'shadow-[0_12px_36px_rgba(1,93,230,0.14)]' : 'shadow-[0_4px_20px_rgba(1,93,230,0.06)]'
+            'relative w-full max-w-[749px] transition-all duration-500 ease-[var(--ease-out-expo)] lg:max-w-[840px]',
+            hidden ? 'pointer-events-none -translate-y-[160%] opacity-0' : 'translate-y-0 opacity-100'
           )}
         >
-          <Link
-            href="/"
-            aria-label={`${SITE.name} home`}
-            className="shrink-0 rounded-full focus-visible:outline-offset-4"
-          >
-            <BrandLogo variant="blue" size="md" />
-          </Link>
-
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
-            {NAV_LINKS.map((link) => {
-              const active =
-                link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    'nav-link-underline text-[14px] whitespace-nowrap text-brand transition-opacity hover:opacity-85',
-                    active ? 'font-bold' : 'font-normal'
-                  )}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <div className="hidden sm:block">
-              <PillButton href={HEADER_CTA.href} variant="blue">
-                {HEADER_CTA.label}
-              </PillButton>
-            </div>
-            <button
-              ref={menuBtnRef}
-              type="button"
-              onClick={() => setDrawerOpen((prev) => !prev)}
-              aria-expanded={drawerOpen}
-              aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-deep lg:hidden"
+          <div className="relative flex h-[68px] items-center rounded-full border-2 border-brand bg-paper pr-3 pb-1 pl-[21px] backdrop-blur-[10px]">
+            <Link
+              href="/"
+              aria-label={`${SITE.name} home`}
+              className="mt-1 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            </button>
+              <BrandLogo variant="blue" size="md" />
+            </Link>
+
+            <nav
+              aria-label="Primary navigation"
+              className="ml-[26px] hidden items-center gap-5 pt-1.5 text-[14px] lg:flex"
+            >
+              {NAV_LINKS.map((link) => {
+                const active =
+                  link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'relative whitespace-nowrap py-1 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:text-brand hover:after:scale-x-100',
+                      active ? 'font-bold text-brand' : 'font-normal text-ink'
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="mt-1 ml-auto flex items-center gap-2.5">
+              <div className="hidden sm:block">
+                <PillButton
+                  href={HEADER_CTA.href}
+                  variant="blue"
+                  className="w-[158px]"
+                  labelClassName="text-[14px] font-semibold"
+                >
+                  {HEADER_CTA.label}
+                </PillButton>
+              </div>
+              <button
+                ref={menuBtnRef}
+                type="button"
+                onClick={() => setDrawerOpen((prev) => !prev)}
+                aria-expanded={drawerOpen}
+                aria-label="Open navigation menu"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-brand text-white transition-transform duration-150 hover:bg-brand-deep active:scale-95 lg:hidden"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </header>

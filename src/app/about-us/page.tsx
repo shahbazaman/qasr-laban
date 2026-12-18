@@ -10,7 +10,7 @@ import { PillButton } from '@/components/ui/PillButton';
 export const metadata = buildPageMetadata({
   title: 'About Us | Our Story & Vision',
   description:
-    'Learn how Laban House reimagined classic chilled milk desserts for modern cities across India and beyond.',
+    'Learn how Feel Laban brought Egyptian dessert traditions to 90+ outlets across 60+ cities.',
   path: '/about-us',
 });
 
@@ -51,31 +51,31 @@ export default function AboutUsPage() {
 
           <RevealBlock delayMs={100} className="relative flex justify-center lg:col-span-6">
             <div className="relative w-full max-w-[440px]">
-              <div className="relative z-20 -rotate-2 overflow-hidden rounded-[32px] border border-brand/20 bg-brand-soft shadow-xl">
+              <div className="relative z-20 -rotate-2 overflow-hidden rounded-[32px] border-8 border-white bg-white shadow-[0_40px_80px_-30px_rgba(1,93,230,0.35)]">
                 <Image
-                  src="/images/about-trio.svg"
-                  alt="Signature dessert trio placeholder"
+                  src="/images/real/gallery-3.png"
+                  alt="Guest holding a box of Layalee Velvet"
                   width={720}
                   height={900}
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-4 z-30 hidden w-40 rotate-6 overflow-hidden rounded-2xl border-2 border-white shadow-lg sm:block">
+              <div className="absolute -bottom-6 -left-4 z-30 hidden w-40 rotate-6 overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:block">
                 <Image
-                  src="/images/story-mango.svg"
-                  alt="Mango cup placeholder"
+                  src="/images/real/mango.jpg"
+                  alt="Mango layered dessert"
                   width={480}
                   height={300}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[4/5] w-full object-cover"
                 />
               </div>
-              <div className="absolute -top-6 -right-4 z-30 hidden w-40 -rotate-6 overflow-hidden rounded-2xl border-2 border-white shadow-lg sm:block">
+              <div className="absolute -top-6 -right-4 z-30 hidden w-40 -rotate-6 overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:block">
                 <Image
-                  src="/images/story-lotus.svg"
-                  alt="Caramel shake placeholder"
+                  src="/images/real/lotus-shake.jpg"
+                  alt="Caramel thick shake"
                   width={480}
                   height={300}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[4/5] w-full object-cover"
                 />
               </div>
             </div>

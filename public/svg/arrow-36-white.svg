@@ -1,0 +1,20 @@
+<svg
+	fill="none"
+	height="10.1676"
+	overflow="visible"
+	preserveAspectRatio="none"
+	style="display: block;"
+	viewBox="0 0 10.5818 10.1676"
+	width="10.5818"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<g id="arrow-right">
+		<path
+			d="M1 5.0838H9.1676M5.0838 9.1676L9.1676 5.0838L5.0838 1"
+			id="Vector"
+			stroke="white"
+			stroke-linecap="round"
+			stroke-width="2"
+		/>
+	</g>
+</svg>

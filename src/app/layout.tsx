@@ -45,11 +45,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE.name} | Creamy Laban Desserts, Cakes & Thick Shakes`,
+    default: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   manifest: '/manifest.webmanifest',
+  icons: {
+    icon: '/icons/icon.png',
+    apple: '/icons/apple-icon.png',
+  },
   robots: isPreviewDeployment()
     ? { index: false, follow: false, nocache: true }
     : { index: true, follow: true },
@@ -57,13 +61,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: SITE.locale,
     siteName: SITE.name,
-    title: `${SITE.name} | Creamy Laban Desserts, Cakes & Thick Shakes`,
+    title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
     description: SITE.description,
+    images: [{ url: '/images/real/opengraph-image.jpg', width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE.name} | Creamy Laban Desserts, Cakes & Thick Shakes`,
+    title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
     description: SITE.description,
+    images: ['/images/real/opengraph-image.jpg'],
   },
 };
 

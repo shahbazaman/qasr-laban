@@ -6,7 +6,7 @@ import { FranchiseForm } from '@/components/interactive/FranchiseForm';
 export const metadata = buildPageMetadata({
   title: 'Franchise',
   description:
-    'Partner with Laban House and launch a high-energy modern dessert counter in your city.',
+    'Partner with Feel Laban and launch a high-energy modern dessert counter in your city.',
   path: '/franchise',
 });
 
@@ -20,7 +20,7 @@ export default function FranchisePage() {
     <>
       <PageHero
         eyebrow="Partner With Us"
-        title="Why Laban House?"
+        title="Why Feel Laban?"
         subtitle="Join over 90+ vibrant dessert counters backed by standardized cold-chain recipes, unmistakable royal-blue identity, and hands-on launch support."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Franchise' }]}
         cta={{ label: 'Jump to Enquiry Form', href: '#enquiry' }}

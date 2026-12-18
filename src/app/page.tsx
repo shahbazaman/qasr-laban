@@ -15,7 +15,7 @@ import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { FooterStorefront } from '@/components/layout/FooterStorefront';
 
 export const metadata = buildPageMetadata({
-  title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes`,
+  title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
   description: SITE.description,
   path: '/',
 });

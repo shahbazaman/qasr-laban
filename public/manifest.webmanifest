@@ -1,19 +1,19 @@
 {
-  "name": "Laban House",
-  "short_name": "Laban House",
-  "description": "Creamy laban desserts, layered puddings, rich cakes, and thick shakes. Design-study clone built with Next.js.",
+  "name": "Feel Laban",
+  "short_name": "Feel Laban",
+  "description": "Discover Feel Laban's creamy desserts, indulgent cakes, layered puddings and thick shakes.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#015de6",
   "icons": [
     {
-      "src": "/icon",
+      "src": "/icons/icon.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/apple-icon",
+      "src": "/icons/apple-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }

@@ -1,27 +1,38 @@
 export const SITE = {
-  /** Change this single value to rebrand the study clone everywhere. */
-  name: 'Laban House',
+  name: 'Feel Laban',
   shortName: 'LABAN',
-  arabicWatermark: 'لبن',
+  arabicWatermark: 'فيل لبن',
   tagline: "India's Favourite Laban",
   description:
-    'Discover creamy laban desserts, indulgent cakes, layered puddings, and thick shakes crafted for sharing. Explore the menu, locate an outlet, or enquire about a franchise.',
+    "Discover Feel Laban's creamy desserts, indulgent cakes, layered puddings and thick shakes. Find your next favourite at a Feel Laban outlet near you.",
   locale: 'en_IN',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  email: 'hello@labanhouse.example',
-  phoneDisplay: '+91 80000 00000',
-  phoneHref: 'tel:+918000000000',
+  email: 'feellaban@gmail.com',
+  phoneDisplay: '+91 81568 86677',
+  phoneHref: 'tel:+918156886677',
   whatsappHref:
-    'https://wa.me/918000000000?text=Hi%20Laban%20House%2C%20I%20have%20a%20general%20enquiry.',
-  hqAddress: '7th Floor, Harbour Business Park, Kozhikode, Kerala 673014, India',
+    'https://wa.me/918156886677?text=Hi%20Feel%20Laban%2C%20I%20have%20a%20general%20enquiry.',
+  hqAddress: '7th Floor, Hilite Business Park, Calicut, Kerala 673014, India',
   mapEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=75.825%2C11.242%2C75.845%2C11.258&layer=mapnik',
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com', key: 'instagram' as const },
-    { label: 'Facebook', href: 'https://facebook.com', key: 'facebook' as const },
-    { label: 'WhatsApp', href: 'https://wa.me/918000000000', key: 'whatsapp' as const },
+    {
+      label: 'Follow us on Instagram',
+      href: 'https://www.instagram.com/feellaban/?hl=en',
+      key: 'instagram' as const,
+    },
+    {
+      label: 'Follow us on Facebook',
+      href: 'https://www.facebook.com/profile.php?id=61595402349916',
+      key: 'facebook' as const,
+    },
+    {
+      label: 'Chat with us on WhatsApp',
+      href: 'https://wa.me/918156886677',
+      key: 'whatsapp' as const,
+    },
   ],
-  copyright: '© 2026 Laban House (Design Study Clone). All rights reserved.',
+  copyright: '© 2026 Feel Laban. All rights reserved.',
 } as const;
 
 export const NAV_LINKS = [
@@ -48,5 +59,5 @@ export const LEGAL_LINKS = [
 
 export const HEADER_CTA = {
   label: 'Get a Franchise',
-  href: '/franchise#enquiry',
+  href: '/franchise',
 } as const;

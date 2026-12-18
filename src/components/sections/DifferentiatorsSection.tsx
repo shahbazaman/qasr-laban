@@ -2,91 +2,112 @@ import Image from 'next/image';
 import { DIFFERENTIATORS } from '@/data/pages';
 import { RevealBlock } from '@/components/motion/RevealBlock';
 import { ScrambleText } from '@/components/motion/ScrambleText';
+import { SplitHeading } from '@/components/motion/SplitHeading';
 
 export function DifferentiatorsSection() {
   const [c1, c2, c3, c4] = DIFFERENTIATORS.items;
 
-  const renderCard = (item: (typeof DIFFERENTIATORS.items)[number], extra = '') => (
+  const cardEl = (item: (typeof DIFFERENTIATORS.items)[number], extra = '') => (
     <article
-      className={`rounded-3xl border border-brand/20 bg-white p-6 shadow-[0_18px_46px_rgba(1,93,230,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand md:p-7 ${extra}`}
+      className={`group rounded-[28px] border border-line-soft bg-white p-7 shadow-[0_30px_60px_-24px_rgba(1,93,230,0.28)] transition-[translate,border-color] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-brand ${extra}`}
     >
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 text-xs font-bold text-brand">
+      <span className="grid size-10 place-items-center rounded-full bg-brand font-display text-[15px] font-black text-white">
         {item.number}
       </span>
-      <h3 className="font-display-cond mt-4 text-2xl leading-[1.08] text-brand md:text-[28px]">
+      <h3 className="mt-5 font-display text-[24px] leading-[1.25] font-extrabold text-brand uppercase">
         {item.title}
       </h3>
-      <p className="mt-2.5 text-[14px] leading-relaxed text-brand/85 md:text-[15px]">{item.body}</p>
+      <p className="mt-2.5 text-[15px] leading-[1.6] text-muted">{item.body}</p>
     </article>
   );
 
   return (
-    <section className="relative overflow-hidden bg-white py-20 md:py-28">
-      {/* Subtle ambient accent ring */}
+    <section id="craft" className="relative isolate overflow-hidden bg-paper py-16 sm:py-20 md:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/10"
+        className="pointer-events-none absolute top-[35%] left-1/2 -z-10 size-[min(900px,120vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(1,93,230,0.08),transparent_65%)]"
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-5 md:px-10">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold tracking-[0.16em] text-brand uppercase">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-6 md:px-10 lg:px-[72px]">
+        <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <p className="font-display text-[15px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
             <ScrambleText text={DIFFERENTIATORS.eyebrow} />
           </p>
-          <RevealBlock>
-            <h2
-              className="font-display-cond mt-3 leading-[1.02] text-brand"
-              style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.25rem)' }}
-            >
-              {DIFFERENTIATORS.heading}
-            </h2>
-          </RevealBlock>
-          <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-brand/85 md:text-[18px]">
+          <SplitHeading
+            as="h2"
+            lines={[
+              ['ONE', 'FAMILIAR'],
+              ['TASTE,', 'REIMAGINED'],
+            ]}
+            srOnlyText={DIFFERENTIATORS.heading}
+            className="mt-3.5 font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.95] font-black text-brand uppercase"
+          />
+          <p className="mt-5 max-w-[564px] text-[15px] leading-[1.6] text-muted sm:text-[16px]">
             {DIFFERENTIATORS.subtitle}
           </p>
         </div>
 
-        {/* Desktop floating staggered layout */}
-        <div className="mt-14 hidden grid-cols-12 items-center gap-8 lg:grid">
-          <div className="col-span-4 space-y-10">
-            <RevealBlock delayMs={60}>{renderCard(c1)}</RevealBlock>
-            <RevealBlock delayMs={140}>{renderCard(c3, 'translate-x-4')}</RevealBlock>
-          </div>
-
-          <div className="col-span-4 flex justify-center">
-            <RevealBlock>
-              <div className="relative w-[320px] -rotate-2 overflow-hidden rounded-[32px] border border-brand/20 bg-brand-soft shadow-[0_26px_64px_rgba(1,93,230,0.16)] transition-transform duration-500 hover:rotate-0">
-                <Image
-                  src={DIFFERENTIATORS.image}
-                  alt={DIFFERENTIATORS.imageAlt}
-                  width={640}
-                  height={800}
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-            </RevealBlock>
-          </div>
-
-          <div className="col-span-4 space-y-10">
-            <RevealBlock delayMs={100}>{renderCard(c2, '-translate-x-4')}</RevealBlock>
-            <RevealBlock delayMs={180}>{renderCard(c4)}</RevealBlock>
-          </div>
-        </div>
-
-        {/* Tablet & Mobile vertical stack */}
-        <div className="mt-12 flex flex-col items-center gap-6 lg:hidden">
-          <div className="relative w-full max-w-[360px] overflow-hidden rounded-[28px] border border-brand/20 bg-brand-soft shadow-lg">
+        {/* Desktop floating tilted composition */}
+        <div className="relative mt-12 flex flex-col items-center gap-6 sm:mt-14 md:gap-8 lg:mt-10 lg:block lg:h-[780px]">
+          {/* Decorative shapes from captured DOM */}
+          <div aria-hidden="true" className="pointer-events-none absolute top-[2%] right-[22%] hidden w-12 lg:block">
             <Image
-              src={DIFFERENTIATORS.image}
-              alt={DIFFERENTIATORS.imageAlt}
-              width={640}
-              height={800}
-              className="aspect-[4/5] w-full object-cover"
+              src="/svg/marquee-star.svg"
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 text-brand/25 motion-safe:animate-star-cw"
             />
           </div>
-          <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+          <div aria-hidden="true" className="pointer-events-none absolute right-[14%] bottom-[12%] hidden w-20 lg:block">
+            <Image
+              src="/svg/marquee-star.svg"
+              alt=""
+              width={80}
+              height={80}
+              className="size-20 text-brand/15 motion-safe:animate-star-ccw"
+            />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute top-[44%] left-[30%] hidden size-16 lg:block">
+            <span className="block size-full rounded-full border-[3px] border-brand/40" />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute right-[34%] bottom-[30%] hidden size-3 lg:block">
+            <span className="block size-full rounded-full bg-brand" />
+          </div>
+
+          {/* Center tilted hero photo */}
+          <div className="relative z-10 w-full max-w-[400px] lg:absolute lg:top-[8%] lg:left-1/2 lg:-ml-[190px] lg:w-[380px]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] border-8 border-white bg-mist transition-transform duration-700 ease-[var(--ease-out-expo)] hover:rotate-0 lg:-rotate-3 lg:shadow-[0_40px_80px_-30px_rgba(1,93,230,0.35)]">
+              <Image
+                src={DIFFERENTIATORS.image}
+                alt={DIFFERENTIATORS.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 400px, 380px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* 4 Staggered floating cards on desktop */}
+          <div className="hidden lg:block">
+            <div className="absolute top-[10%] left-0 z-20 w-[320px]">
+              <RevealBlock delayMs={70}>{cardEl(c1)}</RevealBlock>
+            </div>
+            <div className="absolute top-[14%] right-0 z-20 w-[320px]">
+              <RevealBlock delayMs={140}>{cardEl(c2)}</RevealBlock>
+            </div>
+            <div className="absolute bottom-[6%] left-[3%] z-20 w-[330px]">
+              <RevealBlock delayMs={210}>{cardEl(c3)}</RevealBlock>
+            </div>
+            <div className="absolute right-[2%] bottom-[8%] z-20 w-[320px]">
+              <RevealBlock delayMs={280}>{cardEl(c4)}</RevealBlock>
+            </div>
+          </div>
+
+          {/* Tablet / Mobile grid */}
+          <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:hidden">
             {DIFFERENTIATORS.items.map((item) => (
-              <div key={item.number}>{renderCard(item)}</div>
+              <div key={item.number}>{cardEl(item)}</div>
             ))}
           </div>
         </div>

@@ -1,37 +1,40 @@
 import { PillButton } from '@/components/ui/PillButton';
-import { RevealBlock } from '@/components/motion/RevealBlock';
+import { SplitHeading } from '@/components/motion/SplitHeading';
 
 export function GrowthBanner() {
   return (
-    <section className="bg-white pt-6 pb-8">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-        <RevealBlock>
-          <div className="on-blue rounded-t-[36px] rounded-b-3xl bg-brand p-8 text-white md:rounded-t-[44px] md:p-14">
-            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <p className="text-xs font-bold tracking-[0.16em] text-white/85 uppercase">
-                  Built for Growth
-                </p>
-                <h2
-                  className="font-display-cond mt-2 leading-[1.02] text-white"
-                  style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.25rem)' }}
-                >
-                  Good Taste Knows
-                  <br />
-                  No Borders.
-                </h2>
-              </div>
-              <PillButton href="/contact" variant="white">
-                Enquire Now
-              </PillButton>
-            </div>
-            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/90 md:text-[18px]">
-              With scalable cold-chain operations, compact store footprints, and unmistakable
-              brand recall, we are expanding steadily across vibrant Indian hubs and international
-              high streets.
+    <section id="franchise" className="on-blue relative isolate py-16 md:py-24">
+      <div className="absolute inset-0 -z-10 bg-brand" />
+
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="font-display text-[16px] font-bold tracking-[0.08em] text-sun uppercase sm:text-[18px] lg:text-[20px]">
+              Built for growth
             </p>
+            <SplitHeading
+              as="h2"
+              lines={[
+                ['GOOD', 'TASTE', 'KNOWS'],
+                ['NO', 'BORDERS.'],
+              ]}
+              srOnlyText="GOOD TASTE KNOWS NO BORDERS."
+              className="mt-3.5 max-w-[800px] font-display text-[clamp(2.75rem,6.25vw,5rem)] leading-[1.05] font-black text-cream uppercase"
+            />
           </div>
-        </RevealBlock>
+
+          <div className="lg:mt-[31px]">
+            <PillButton href="/contact" variant="white" className="w-[158px]">
+              Enquire Now
+            </PillButton>
+          </div>
+        </div>
+
+        <p className="mt-4 max-w-[800px] text-[16px] leading-[1.6] text-white opacity-90">
+          From our beginnings in India to our growing international presence, Feel Laban is taking
+          its own approach to dessert to new cities and countries. We are building a global dessert
+          brand with a taste of its own.
+        </p>
       </div>
     </section>
   );

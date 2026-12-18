@@ -1,58 +1,58 @@
 export interface ReviewItem {
   id: string;
+  initial: string;
   author: string;
   rating: number;
   quote: string;
-  city: string;
 }
 
 export const REVIEWS: ReviewItem[] = [
   {
     id: 'r1',
-    author: 'Rayaan M.',
+    initial: 'R',
+    author: 'Raees Mohammed',
     rating: 5,
     quote:
-      'Every spoonful feels chilled, airy, and rich without going overly sweet. Easily our late-night dessert stop.',
-    city: 'Kozhikode',
+      'Really loved the desserts. The taste and presentation were both really good. The service was also friendly. Definitely recommend trying this place!',
   },
   {
     id: 'r2',
-    author: 'Mufeed I.',
+    initial: 'M',
+    author: 'Mufeed Ibrahim',
     rating: 5,
     quote:
-      'Tried the Mango Muhallabia and the Pistachio Shake together — smooth texture, bright flavor, and consistent every visit.',
-    city: 'Bengaluru',
+      'Best place for premium chocolates! The taste is really good and the quality is consistent. If you love chocolates, you should definitely try Feel Laban',
   },
   {
     id: 'r3',
-    author: 'Shamnad K.',
+    initial: 'S',
+    author: 'Shamnad K',
     rating: 5,
     quote:
-      'The layered Koshari bowls are built for sharing. Crisp pastry meets silky cream in the very best way.',
-    city: 'Kochi',
+      'I think Feel Laban is one of the best compared to other places. Good quality, good service and really good taste. Totally worth it!',
   },
   {
     id: 'r4',
-    author: 'Shibili P.',
+    initial: 'S',
+    author: 'Shibili Palakkal',
     rating: 5,
     quote:
-      'Bright cobalt store design, quick counter service, and desserts that taste just as memorable the next morning.',
-    city: 'Chennai',
+      'Feel Laban is a really good place for Egyptian chocolate. I tried the Fazea chocolate cake and it was really good. Definitely a must try',
   },
   {
     id: 'r5',
-    author: 'Marjaan R.',
+    initial: 'M',
+    author: 'Marjaan',
     rating: 5,
     quote:
-      'Fazea Chocolate Cake is pure comfort. Deep cocoa sponge balanced by chilled cream keeps bringing our friends back.',
-    city: 'Mumbai',
+      'The chocolates are really good. Rich taste, good quality and the flavour is consistent. A really nice place for chocolate lovers. Highly recommended',
   },
   {
     id: 'r6',
-    author: 'Ameen S.',
+    initial: 'M',
+    author: 'Muhammad Shibili',
     rating: 5,
     quote:
-      'Visited two cities and the quality stayed spot on. Clean packaging, fast queues, and genuinely fresh cream layers.',
-    city: 'Hyderabad',
+      'Good service and yummy desserts. I tried Kabsa and Creme De La Creme, both were really nice. Definitely worth trying!',
   },
 ];

@@ -2,10 +2,9 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { FEATURED_PRODUCTS } from '@/data/products';
 import { PillButton } from '@/components/ui/PillButton';
-import { StarburstIcon } from '@/components/ui/StarburstIcon';
+import { SplitHeading } from '@/components/motion/SplitHeading';
 
 export function ProductsCarousel() {
   const [index, setIndex] = useState(0);
@@ -41,111 +40,140 @@ export function ProductsCarousel() {
     }
   };
 
+  const activeProduct = FEATURED_PRODUCTS[index];
+
   return (
     <section
-      className="on-blue relative overflow-hidden rounded-t-[36px] bg-brand pt-20 pb-20 text-white md:rounded-t-[48px] md:pt-24 md:pb-24"
+      id="products"
+      className="on-blue relative isolate overflow-hidden py-16 md:py-24"
       onKeyDown={onKeyDown}
       tabIndex={0}
       aria-roledescription="carousel"
-      aria-label="Signature products showcase"
+      aria-label="Featured products showcase"
     >
-      <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <h2
-            className="font-display-cond max-w-2xl leading-[1.02] text-white"
-            style={{ fontSize: 'clamp(2.75rem, 6.25vw, 5rem)' }}
-          >
-            Fresh Discoveries.
-            <br />
-            Proven Favourites.
-          </h2>
-          <PillButton href="/products" variant="white">
+      <div className="absolute inset-0 -z-10 bg-brand" />
+
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-start justify-between gap-6 px-5 md:px-10 lg:px-[72px]">
+        <SplitHeading
+          as="h2"
+          lines={[
+            ['FRESH', 'DISCOVERIES.'],
+            ['PROVEN', 'FAVOURITES.'],
+          ]}
+          srOnlyText="FRESH DISCOVERIES. PROVEN FAVOURITES."
+          className="font-display text-[clamp(2.75rem,6.25vw,5rem)] leading-[1.05] font-black text-cream uppercase"
+        />
+        <div className="lg:mr-px">
+          <PillButton href="/products" variant="white" className="w-[173px]">
             Explore Full Menu
           </PillButton>
         </div>
       </div>
 
-      {/* Arc-tilted 3-card stage */}
+      {/* Exact scaled 1280px arc stage */}
       <div
-        className="relative mx-auto mt-14 flex h-[430px] max-w-[1440px] touch-pan-y items-center justify-center overflow-hidden sm:h-[490px] md:h-[540px]"
+        className="relative mt-[50px] h-[290px] touch-pan-y sm:h-[400px] lg:h-[510px]"
+        aria-label="Featured products"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         data-cursor="DRAG"
       >
-        {FEATURED_PRODUCTS.map((item, i) => {
-          const offset = getOffset(i);
-          const isCenter = offset === 0;
-          const rotateDeg = offset * 18;
-          const translateX = offset * 112;
-          const translateY = Math.abs(offset) * 44;
-          const scale = isCenter ? 1 : 0.84;
+        <p className="sr-only" aria-live="polite">
+          {activeProduct?.name}
+        </p>
 
-          return (
-            <article
-              key={item.id}
-              aria-hidden={!isCenter}
-              onClick={() => {
-                if (offset === -1) prev();
-                if (offset === 1) next();
-              }}
-              className="absolute w-[280px] cursor-pointer overflow-hidden rounded-[28px] border-2 border-white/25 bg-white text-brand shadow-2xl transition-all duration-700 ease-[var(--ease-out-expo)] sm:w-[340px] md:w-[380px]"
-              style={{
-                transform: `translate3d(${translateX}%, ${translateY}px, 0) rotate(${rotateDeg}deg) scale(${scale})`,
-                zIndex: isCenter ? 20 : 10,
-                opacity: Math.abs(offset) > 1 ? 0 : isCenter ? 1 : 0.78,
-              }}
-            >
-              <div className="relative aspect-square w-full bg-brand-soft">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 640px) 280px, 380px"
-                  className="object-cover"
-                  draggable={false}
-                />
-              </div>
-              <div className="px-6 py-5 text-center">
-                <p className="text-[11px] font-bold tracking-[0.14em] text-brand/70 uppercase">
-                  {item.category}
-                </p>
-                <h3 className="font-display-cond mt-1 text-3xl text-brand">{item.name}</h3>
-              </div>
-            </article>
-          );
-        })}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 flex h-[500px] w-[1280px] origin-top -translate-x-1/2 scale-[0.58] items-center justify-center sm:scale-[0.78] lg:scale-100">
+            {FEATURED_PRODUCTS.map((item, i) => {
+              const offset = getOffset(i);
+              const isCenter = offset === 0;
+              const rotateDeg = offset * 18;
+              const translateX = offset * 430;
+              const translateY = Math.abs(offset) * 86;
+              const scale = isCenter ? 1 : 0.88;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (offset === -1) prev();
+                    if (offset === 1) next();
+                  }}
+                  aria-label={item.name}
+                  className="absolute w-[390px] overflow-hidden rounded-[36px] bg-transparent transition-all duration-700 ease-[var(--ease-out-expo)] focus-visible:outline-white"
+                  style={{
+                    transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotateDeg}deg) scale(${scale})`,
+                    zIndex: isCenter ? 10 : 0,
+                    opacity: Math.abs(offset) > 1 ? 0 : isCenter ? 1 : 0.9,
+                  }}
+                >
+                  <div className="relative aspect-[571/688] w-full">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="390px"
+                      className="object-contain drop-shadow-[0_30px_50px_rgba(0,22,74,0.3)]"
+                      draggable={false}
+                      priority={isCenter}
+                    />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      {/* Starburst arrow controls + live announcement */}
-      <div className="mt-6 flex items-center justify-center gap-6">
+      {/* Starburst arrow buttons verbatim */}
+      <div className="relative z-20 mt-4 flex items-center justify-center gap-6 lg:mt-2">
         <button
           type="button"
           onClick={prev}
           aria-label="Previous product"
-          className="group relative inline-flex h-14 w-14 items-center justify-center text-white transition-transform active:scale-95"
+          className="group relative grid size-[60px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
         >
-          <StarburstIcon
-            size={56}
-            className="animate-star-ccw text-white transition-transform group-hover:scale-105"
-          />
-          <ChevronLeft className="absolute h-6 w-6 text-brand" strokeWidth={3} aria-hidden="true" />
+          <span className="relative grid size-[60px] shrink-0 -scale-x-100 place-items-center">
+            <Image
+              src="/svg/star-60-white.svg"
+              alt=""
+              width={60}
+              height={60}
+              className="absolute inset-0 size-[60px] motion-safe:animate-star-ccw"
+            />
+            <Image
+              src="/svg/arrow-60-blue.svg"
+              alt=""
+              width={14}
+              height={14}
+              className="relative size-3.5"
+            />
+          </span>
         </button>
-
-        <span className="text-xs font-bold tracking-[0.16em] text-white/90 tabular-nums" aria-live="polite">
-          0{index + 1} / 0{total}
-        </span>
 
         <button
           type="button"
           onClick={next}
           aria-label="Next product"
-          className="group relative inline-flex h-14 w-14 items-center justify-center text-white transition-transform active:scale-95"
+          className="group relative grid size-[60px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
         >
-          <StarburstIcon
-            size={56}
-            className="animate-star-cw text-white transition-transform group-hover:scale-105"
-          />
-          <ChevronRight className="absolute h-6 w-6 text-brand" strokeWidth={3} aria-hidden="true" />
+          <span className="relative grid size-[60px] shrink-0 place-items-center">
+            <Image
+              src="/svg/star-60-white.svg"
+              alt=""
+              width={60}
+              height={60}
+              className="absolute inset-0 size-[60px] motion-safe:animate-star-ccw"
+            />
+            <Image
+              src="/svg/arrow-60-blue.svg"
+              alt=""
+              width={14}
+              height={14}
+              className="relative size-3.5"
+            />
+          </span>
         </button>
       </div>
     </section>

@@ -9,43 +9,43 @@ export const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
     number: '01',
-    question: 'What exactly is a laban-based dessert?',
+    question: 'What is Feel Laban?',
     answer:
-      'Laban-inspired desserts start with a chilled, velvety cultured-milk and cream base, layered with tender soaked sponges, fruit compotes, roasted nut creams, and crisp golden pastry for contrast in every bite.',
+      'Feel Laban is an Indian-born dessert brand with roots in Egyptian dessert traditions and flavours from around the world. From creamy puddings and signature cakes to thick shakes, our menu brings familiar favourites together with new ways to enjoy dessert.',
   },
   {
     id: 'faq-2',
     number: '02',
-    question: 'Are your desserts made fresh daily?',
+    question: 'What is laban?',
     answer:
-      'Yes. Base creams, soaked cakes, and signature toppings are prepared in controlled daily batches so texture, chill temperature, and flavor balance remain identical across every counter.',
+      'Laban is a dairy term with roots in Middle Eastern food culture. At Feel Laban, it forms the rich, creamy base of our signature desserts, paired with chocolate, pistachio, fruit and a variety of other flavours.',
   },
   {
     id: 'faq-3',
     number: '03',
-    question: 'Which dessert should a first-time guest try?',
+    question: 'What does Feel Laban serve?',
     answer:
-      'Start with Mango Muhallabia for bright fruit balance, Fazea Chocolate Cake for rich cocoa lovers, or Layalee Velvet for our house signature pairing of cream and berry sponge.',
+      'Our menu includes signature cakes, layered puddings, thick shakes and original laban creations, with new desserts regularly added to the range.',
   },
   {
     id: 'faq-4',
     number: '04',
-    question: 'Do you offer thick shakes and sharing boxes?',
+    question: 'Where can I find a Feel Laban outlet?',
     answer:
-      'Yes. Our beverage bar blends cold-spun pistachio, caramel biscuit, berry, and Belgian cocoa thick shakes alongside multi-layer bowls crafted for groups and weekend celebrations.',
+      'We have 90+ outlets across 60+ cities. Use our Outlet Locator to search by state, city, area or outlet name and find your nearest Feel Laban store.',
   },
   {
     id: 'faq-5',
     number: '05',
-    question: 'How can I open a franchise outlet in my city?',
+    question: 'Does Feel Laban offer franchises?',
     answer:
-      'Visit our Franchise page and complete the four-step enquiry form with your preferred city, F&B background, and site details. Our expansion team reviews submissions and replies with next steps.',
+      "Yes. We work with franchise partners to bring Feel Laban to new locations. If you're interested in becoming a Feel Laban partner, visit our Franchise page to learn more and connect with our team.",
   },
   {
     id: 'faq-6',
     number: '06',
-    question: 'Where can I find the nearest store?',
+    question: 'Is the taste the same in every outlet?',
     answer:
-      'Open the Find Our Stores directory to filter outlets by region or search by city and neighborhood. Every listing connects directly to turn-by-turn map directions.',
+      "Yes. Whether you're visiting your usual Feel Laban outlet or trying one in a different city, the care that goes into your dessert remains the same. Every outlet follows our recipes, ingredient standards and preparation guidelines to maintain the taste and quality you know us for.",
   },
 ];

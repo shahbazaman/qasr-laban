@@ -10,7 +10,7 @@ import { FeedbackModal } from '@/components/interactive/FeedbackModal';
 export const metadata = buildPageMetadata({
   title: 'Contact Us',
   description:
-    'Get in touch with Laban House HQ for general enquiries, feedback, or franchise partnerships.',
+    'Get in touch with Feel Laban HQ for general enquiries, feedback, or franchise partnerships.',
   path: '/contact',
 });
 
