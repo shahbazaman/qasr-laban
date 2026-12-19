@@ -8,7 +8,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 export const metadata = buildPageMetadata({
   title: 'Our Locations',
   description:
-    'Find the nearest Feel Laban dessert outlet. Filter by region or search by city, area, or store name.',
+    'Find the nearest Qasr Laban dessert outlet. Filter by region or search by city, area, or store name.',
   path: '/stores',
 });
 
@@ -23,7 +23,7 @@ export default function StoresPage() {
       <section className="on-blue relative flex min-h-[340px] items-end overflow-hidden bg-brand pt-36 pb-14 text-white md:min-h-[400px] md:pb-16">
         <Image
           src="/images/real/cta-bg.jpg"
-          alt="Feel Laban storefront exterior"
+          alt="Qasr Laban storefront exterior"
           fill
           priority
           sizes="100vw"

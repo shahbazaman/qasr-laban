@@ -20,7 +20,7 @@ export default function AppleIcon() {
           fontFamily: 'sans-serif',
         }}
       >
-        LH
+        QL
       </div>
     ),
     { ...size }

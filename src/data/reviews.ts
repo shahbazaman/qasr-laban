@@ -21,7 +21,7 @@ export const REVIEWS: ReviewItem[] = [
     author: 'Mufeed Ibrahim',
     rating: 5,
     quote:
-      'Best place for premium chocolates! The taste is really good and the quality is consistent. If you love chocolates, you should definitely try Feel Laban',
+      'Best place for premium chocolates! The taste is really good and the quality is consistent. If you love chocolates, you should definitely try Qasr Laban',
   },
   {
     id: 'r3',
@@ -29,7 +29,7 @@ export const REVIEWS: ReviewItem[] = [
     author: 'Shamnad K',
     rating: 5,
     quote:
-      'I think Feel Laban is one of the best compared to other places. Good quality, good service and really good taste. Totally worth it!',
+      'I think Qasr Laban is one of the best compared to other places. Good quality, good service and really good taste. Totally worth it!',
   },
   {
     id: 'r4',
@@ -37,7 +37,7 @@ export const REVIEWS: ReviewItem[] = [
     author: 'Shibili Palakkal',
     rating: 5,
     quote:
-      'Feel Laban is a really good place for Egyptian chocolate. I tried the Fazea chocolate cake and it was really good. Definitely a must try',
+      'Qasr Laban is a really good place for Egyptian chocolate. I tried the Fazea chocolate cake and it was really good. Definitely a must try',
   },
   {
     id: 'r5',

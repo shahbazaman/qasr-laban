@@ -33,7 +33,7 @@ export function GrowthBanner() {
         </div>
 
         <p className="mt-4 max-w-[800px] text-[16px] leading-[1.6] text-white opacity-90">
-          From our beginnings in India to our growing international presence, Feel Laban is taking
+          From our beginnings in India to our growing international presence, Qasr Laban is taking
           its own approach to dessert to new cities and countries. We are building a global dessert
           brand with a taste of its own.
         </p>

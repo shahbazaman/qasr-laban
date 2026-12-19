@@ -1,24 +1,24 @@
 export const SITE = {
-  name: 'Feel Laban',
+  name: 'Qasr Laban',
   shortName: 'LABAN',
-  arabicWatermark: 'فيل لبن',
+  arabicWatermark: 'قصر لبن',
   tagline: "India's Favourite Laban",
   description:
-    "Discover Feel Laban's creamy desserts, indulgent cakes, layered puddings and thick shakes. Find your next favourite at a Feel Laban outlet near you.",
+    "Discover Qasr Laban's creamy desserts, indulgent cakes, layered puddings and thick shakes. Find your next favourite at a Qasr Laban outlet near you.",
   locale: 'en_IN',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  email: 'feellaban@gmail.com',
+  email: 'qasrlaban@gmail.com',
   phoneDisplay: '+91 81568 86677',
   phoneHref: 'tel:+918156886677',
   whatsappHref:
-    'https://wa.me/918156886677?text=Hi%20Feel%20Laban%2C%20I%20have%20a%20general%20enquiry.',
+    'https://wa.me/918156886677?text=Hi%20Qasr%20Laban%2C%20I%20have%20a%20general%20enquiry.',
   hqAddress: '7th Floor, Hilite Business Park, Calicut, Kerala 673014, India',
   mapEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=75.825%2C11.242%2C75.845%2C11.258&layer=mapnik',
   socials: [
     {
       label: 'Follow us on Instagram',
-      href: 'https://www.instagram.com/feellaban/?hl=en',
+      href: 'https://www.instagram.com/qasrlaban/?hl=en',
       key: 'instagram' as const,
     },
     {
@@ -32,7 +32,7 @@ export const SITE = {
       key: 'whatsapp' as const,
     },
   ],
-  copyright: '© 2026 Feel Laban. All rights reserved.',
+  copyright: '© 2026 Qasr Laban. All rights reserved.',
 } as const;
 
 export const NAV_LINKS = [

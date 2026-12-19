@@ -24,7 +24,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="GUIDES & FLAVOURS"
         title="OUR BLOG"
-        subtitle="Menu guides, flavour picks and where to find Feel Laban."
+        subtitle="Menu guides, flavour picks and where to find Qasr Laban."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]}
       />
 

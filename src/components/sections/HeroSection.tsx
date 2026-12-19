@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="absolute inset-x-0 top-0 -z-20 h-3/4 lg:inset-0 lg:h-auto">
         <Image
           src="/images/real/hero.png"
-          alt="Feel Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
+          alt="Qasr Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
           fill
           priority
           sizes="100vw"

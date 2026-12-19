@@ -6,7 +6,7 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 
 /**
  * Pure WHITE curved-wave logo preloader matching the live recording (4s-6s frames):
- * White full-screen curtain + centered blue Feel Laban emblem -> lifts upward with a curved bottom wave.
+ * White full-screen curtain + centered blue Qasr Laban emblem -> lifts upward with a curved bottom wave.
  */
 export function Preloader() {
   const pathname = usePathname();

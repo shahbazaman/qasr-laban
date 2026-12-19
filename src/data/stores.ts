@@ -36,7 +36,7 @@ export const STORES: StoreItem[] = [
     city: 'London',
     state: 'UK',
     address: 'London, United Kingdom',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Feel+Laban+London+UK',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Qasr+Laban+London+UK',
     featuredHome: true,
   },
   {
@@ -48,7 +48,7 @@ export const STORES: StoreItem[] = [
     state: 'Karnataka',
     address: 'Kammanahalli, Bangalore, Karnataka',
     mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Feel%20Laban%20Kammanahalli%2C%20Bangalore%2C%20Karnataka',
+      'https://www.google.com/maps/search/?api=1&query=Qasr%20Laban%20Kammanahalli%2C%20Bangalore%2C%20Karnataka',
     featuredHome: true,
   },
   {
@@ -60,7 +60,7 @@ export const STORES: StoreItem[] = [
     state: 'Kerala',
     address: 'Mavoor, Calicut, Kerala',
     mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Feel%20Laban%20Mavoor%2C%20Calicut%2C%20Kerala',
+      'https://www.google.com/maps/search/?api=1&query=Qasr%20Laban%20Mavoor%2C%20Calicut%2C%20Kerala',
     featuredHome: true,
   },
   {
@@ -71,7 +71,7 @@ export const STORES: StoreItem[] = [
     city: 'Tamil Nadu',
     state: 'Tamil Nadu',
     address: 'Chennai, Tamil Nadu',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Feel%20Laban%20Chennai%2C%20Tamil%20Nadu',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Qasr%20Laban%20Chennai%2C%20Tamil%20Nadu',
     featuredHome: true,
   },
   {
@@ -82,7 +82,7 @@ export const STORES: StoreItem[] = [
     city: 'Maharashtra',
     state: 'Maharashtra',
     address: 'Mumbai, Maharashtra',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Feel%20Laban%20Mumbai%2C%20Maharashtra',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Qasr%20Laban%20Mumbai%2C%20Maharashtra',
     featuredHome: true,
   },
   {

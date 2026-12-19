@@ -8,7 +8,7 @@ export const STORY_MANIFESTO = {
   eyebrow: 'Our Story',
   paragraphs: [
     'We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
-    'Today, our menu brings together dessert traditions from different parts of the world, alongside the signature creations that made Feel Laban a favourite in the first place.',
+    'Today, our menu brings together dessert traditions from different parts of the world, alongside the signature creations that made Qasr Laban a favourite in the first place.',
   ],
   ctaLabel: 'Read Our Story',
   ctaHref: '/about-us',
@@ -26,12 +26,12 @@ export const LABAN_INTRO = {
     {
       number: '02',
       title: 'Our Mission',
-      body: "To bring you the very best of dessert, with no compromise on taste or quality. From the ingredients we choose to the new flavours we're bringing on, there's always more to look forward to at Feel Laban.",
+      body: "To bring you the very best of dessert, with no compromise on taste or quality. From the ingredients we choose to the new flavours we're bringing on, there's always more to look forward to at Qasr Laban.",
     },
     {
       number: '03',
       title: 'Our Vision',
-      body: "To become the world's favourite laban brand, making Feel Laban a name the world associates with great desserts.",
+      body: "To become the world's favourite laban brand, making Qasr Laban a name the world associates with great desserts.",
     },
   ],
   pillarsLabel: 'Our Pillars',
@@ -39,12 +39,12 @@ export const LABAN_INTRO = {
 } as const;
 
 export const DIFFERENTIATORS = {
-  eyebrow: 'What makes Feel Laban different?',
+  eyebrow: 'What makes Qasr Laban different?',
   heading: 'ONE FAMILIAR TASTE, REIMAGINED',
   subtitle:
     'We bring the creamy taste of laban into a range of desserts, exploring new recipes and flavour combinations with every addition to our menu.',
   image: '/images/real/differentiator.png',
-  imageAlt: 'A smiling guest holding a Feel Laban chocolate and strawberry bowl',
+  imageAlt: 'A smiling guest holding a Qasr Laban chocolate and strawberry bowl',
   items: [
     {
       number: '01',
@@ -76,7 +76,7 @@ export const ABOUT_CONTENT = {
   blockquote: "India's favourite laban today. The world's favourite tomorrow.",
   narrativeTitle: 'Born in India in 2025, growing across 60+ cities',
   narrativeParagraphs: [
-    'Feel Laban was born in India in 2025, when a group of friends set out to share their love for Egyptian desserts with people across the country. We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
+    'Qasr Laban was born in India in 2025, when a group of friends set out to share their love for Egyptian desserts with people across the country. We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
     'Today our growing network spans 90+ outlets across 60+ cities, with 100+ signed outlets and a 400+ strong team committed to consistency, freshness and joyful counter service.',
   ],
   metrics: [
@@ -90,8 +90,8 @@ export const ABOUT_CONTENT = {
     'From compact high-street counters to vibrant flagship dessert lounges, our modular menu and bold royal-blue identity adapt effortlessly to malls, university corridors, and evening avenues.',
   moreWaysTitle: 'More Ways to Enjoy What You Love',
   moreWaysBody:
-    'Our kitchen continuously explores new flavours, seasonal fruit creations, and upcoming sugar-free options so there is always something fresh waiting at Feel Laban.',
-  whyHeading: 'Why Feel Laban?',
+    'Our kitchen continuously explores new flavours, seasonal fruit creations, and upcoming sugar-free options so there is always something fresh waiting at Qasr Laban.',
+  whyHeading: 'Why Qasr Laban?',
   whyPoints: [
     'Distinctive, high-recall royal-blue and white retail identity',
     'Standardized recipes and ingredient standards across every outlet',

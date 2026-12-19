@@ -4,7 +4,7 @@ import { FooterCompact } from '@/components/layout/FooterCompact';
 
 export const metadata = buildPageMetadata({
   title: 'Terms of Use',
-  description: 'Terms of use for Feel Laban.',
+  description: 'Terms of use for Qasr Laban.',
   path: '/terms',
 });
 

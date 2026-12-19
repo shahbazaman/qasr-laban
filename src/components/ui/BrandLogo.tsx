@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
 
-/** Exact logo cropping window from live captured markup (`h-[51px] w-12 overflow-hidden`). */
+/** Square Qasr Laban arched crest emblem (`/images/real/logo.png`, 1024×1024). */
 export function BrandLogo({
   variant = 'blue',
   size = 'md',
@@ -12,23 +12,23 @@ export function BrandLogo({
   className?: string;
 }) {
   const dims =
-    size === 'sm'
-      ? 'h-[40px] w-[38px]'
-      : size === 'lg'
-        ? 'h-[62px] w-[58px]'
-        : 'h-[51px] w-12';
+    size === 'sm' ? 'h-10 w-10' : size === 'lg' ? 'h-[76px] w-[76px]' : 'h-[48px] w-[48px]';
 
   return (
-    <span className={cn('relative block shrink-0 overflow-hidden', dims, className)}>
+    <span
+      className={cn(
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden',
+        variant === 'white' && 'rounded-xl bg-white p-1 shadow-sm',
+        dims,
+        className
+      )}
+    >
       <Image
         src="/images/real/logo.png"
         alt=""
-        width={144}
-        height={180}
-        className={cn(
-          'absolute top-[-15.76%] left-[-8.33%] h-[137.25%] w-[116.67%] max-w-none object-contain',
-          variant === 'white' && 'brightness-0 invert'
-        )}
+        width={128}
+        height={128}
+        className="h-full w-full object-contain"
         priority={size === 'md'}
       />
     </span>

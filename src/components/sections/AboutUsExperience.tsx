@@ -43,7 +43,7 @@ const STACKED_CARDS = [
   {
     number: '05',
     title: 'Always More to Discover',
-    body: 'As we bring new desserts to the menu, we look forward to giving you more reasons to visit, more flavours to try and the same quality you have come to expect from Feel Laban.',
+    body: 'As we bring new desserts to the menu, we look forward to giving you more reasons to visit, more flavours to try and the same quality you have come to expect from Qasr Laban.',
     theme: 'blue' as const,
     tilt: '-rotate-[0.8deg]',
     topOffset: 'lg:top-[180px]',
@@ -53,7 +53,7 @@ const STACKED_CARDS = [
 const WHY_CARDS = [
   {
     title: 'A Signature Laban Concept',
-    body: "We've taken the rich, creamy taste of laban and made it our own through carefully developed recipes and flavour combinations you can find at Feel Laban.",
+    body: "We've taken the rich, creamy taste of laban and made it our own through carefully developed recipes and flavour combinations you can find at Qasr Laban.",
   },
   {
     title: 'More Ways to Experience Laban',
@@ -73,7 +73,7 @@ const WHY_CARDS = [
   },
   {
     title: 'Consistency Across Every Outlet',
-    body: 'Every Feel Laban outlet follows the same recipes, ingredient standards and preparation methods, with desserts prepared in-house to maintain the quality and taste you know us for.',
+    body: 'Every Qasr Laban outlet follows the same recipes, ingredient standards and preparation methods, with desserts prepared in-house to maintain the quality and taste you know us for.',
   },
 ];
 
@@ -84,7 +84,7 @@ export function AboutUsExperience() {
       <PageHero
         eyebrow="ABOUT US"
         title="OUR STORY"
-        subtitle="Feel Laban was born in India in 2025 out of a shared love for desserts."
+        subtitle="Qasr Laban was born in India in 2025 out of a shared love for desserts."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
       />
 
@@ -106,7 +106,7 @@ export function AboutUsExperience() {
               <div className="relative z-10 -rotate-2 overflow-hidden rounded-[28px] border-[6px] border-white bg-[#f8efe3] shadow-[0_32px_68px_-24px_rgba(1,93,230,0.3)] transition-transform duration-700 ease-[var(--ease-out-expo)] hover:rotate-0">
                 <Image
                   src="/images/real/mango.jpg"
-                  alt="Feel Laban layered mango dessert cup"
+                  alt="Qasr Laban layered mango dessert cup"
                   width={560}
                   height={700}
                   className="aspect-[4/5] w-full object-cover"
@@ -115,7 +115,7 @@ export function AboutUsExperience() {
               <div className="absolute -right-4 -bottom-6 z-20 hidden w-36 rotate-6 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl sm:block">
                 <Image
                   src="/images/real/lotus-shake.jpg"
-                  alt="Feel Laban thick caramel shake"
+                  alt="Qasr Laban thick caramel shake"
                   width={320}
                   height={400}
                   className="aspect-[4/5] w-full object-cover"
@@ -135,7 +135,7 @@ export function AboutUsExperience() {
               <p>
                 We developed our own recipes, pairing the creamy base of laban with flavours people
                 in India knew and loved. Today, our menu draws from dessert traditions around the
-                world, giving people more ways to enjoy Feel Laban.
+                world, giving people more ways to enjoy Qasr Laban.
               </p>
               <p>
                 Our journey started with just two dishes. From experimenting with recipes to getting
@@ -144,10 +144,10 @@ export function AboutUsExperience() {
               </p>
               <p>
                 Early customers loved our desserts, believed in our brand, and helped shape the
-                first wave of Feel Laban franchise partners.
+                first wave of Qasr Laban franchise partners.
               </p>
               <p>
-                Today, Feel Laban has grown to more than 90 outlets across 60+ cities, with over 100
+                Today, Qasr Laban has grown to more than 90 outlets across 60+ cities, with over 100
                 signed outlets and a team of more than 400 people across India. With a presence in
                 the UK, we&apos;re bringing people from different parts of the world together over
                 their love for great desserts.
@@ -267,29 +267,29 @@ export function AboutUsExperience() {
             </p>
           </div>
           <div className="hidden justify-end lg:col-span-3 lg:flex">
-            <div className="rounded-[28px] bg-white p-5 shadow-2xl">
+            <div className="rounded-[28px] bg-white p-4 shadow-2xl">
               <Image
                 src="/images/real/logo.png"
-                alt="Feel Laban"
-                width={96}
+                alt="Qasr Laban"
+                width={120}
                 height={120}
-                className="w-20 object-contain"
+                className="size-24 object-contain"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Why Feel Laban? — 3×2 Grid */}
+      {/* 6. Why Qasr Laban? — 3×2 Grid */}
       <section className="bg-paper py-16 md:py-24">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
           <p className="font-display text-[15px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[17px]">
-            <ScrambleText text="WHY FEEL LABAN" />
+            <ScrambleText text="WHY QASR LABAN" />
           </p>
           <SplitHeading
             as="h2"
-            lines={[['WHY', 'FEEL', 'LABAN?']]}
-            srOnlyText="WHY FEEL LABAN?"
+            lines={[['WHY', 'QASR', 'LABAN?']]}
+            srOnlyText="WHY QASR LABAN?"
             className="mt-2 font-display text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[1] font-black text-brand uppercase"
           />
 
@@ -313,8 +313,8 @@ export function AboutUsExperience() {
                 Growing Through the Right Partnerships
               </h2>
               <p className="text-[16px] leading-[1.68] text-white/92 md:text-[17px] lg:col-span-7">
-                Behind every Feel Laban outlet are people who share our love for great desserts and
-                our commitment to quality. Together with our partners, we&apos;re bringing Feel
+                Behind every Qasr Laban outlet are people who share our love for great desserts and
+                our commitment to quality. Together with our partners, we&apos;re bringing Qasr
                 Laban to more places while keeping the same care and attention in everything we
                 serve.
               </p>
@@ -326,7 +326,7 @@ export function AboutUsExperience() {
             <div className="on-blue relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-[36px] bg-brand px-6 py-20 text-center text-white md:min-h-[460px]">
               <Image
                 src="/images/real/cta-bg.jpg"
-                alt="Feel Laban storefront beneath blue sky and trees"
+                alt="Qasr Laban storefront beneath blue sky and trees"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1136px"
                 className="object-cover object-center"

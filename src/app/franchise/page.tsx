@@ -7,7 +7,7 @@ import { ScrambleText } from '@/components/motion/ScrambleText';
 export const metadata = buildPageMetadata({
   title: 'Franchise',
   description:
-    'Partner with Feel Laban and launch a high-energy modern dessert counter in your city.',
+    'Partner with Qasr Laban and launch a high-energy modern dessert counter in your city.',
   path: '/franchise',
 });
 
@@ -21,7 +21,7 @@ export default function FranchisePage() {
     <>
       <PageHero
         eyebrow="Partner With Us"
-        title="Why Feel Laban?"
+        title="Why Qasr Laban?"
         subtitle="Join over 90+ vibrant dessert counters backed by standardized cold-chain recipes, unmistakable royal-blue identity, and hands-on launch support."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Franchise' }]}
         cta={{ label: 'Jump to Enquiry Form', href: '#enquiry' }}
@@ -37,7 +37,7 @@ export default function FranchisePage() {
               className="font-display-cond mt-2 leading-[1.02] text-brand"
               style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
             >
-              Become a Feel Laban Partner
+              Become a Qasr Laban Partner
             </h2>
             <p className="mt-3 text-[16px] text-brand/85">
               Share your target city, background, and site details below. All fields marked with *

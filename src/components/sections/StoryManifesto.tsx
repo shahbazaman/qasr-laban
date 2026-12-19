@@ -62,7 +62,7 @@ export function StoryManifesto() {
         </p>
 
         <p className="relative isolate max-w-[1113px] font-grotesque text-[clamp(1.625rem,3.75vw,3rem)] leading-[1.4] font-bold tracking-[-0.025em] text-brand">
-          <StoryWord active={isStepActive(0)}>Feel</StoryWord>{' '}
+          <StoryWord active={isStepActive(0)}>Qasr</StoryWord>{' '}
           <StoryWord active={isStepActive(1)}>Laban</StoryWord>{' '}
           <StoryWord active={isStepActive(2)}>was</StoryWord>{' '}
           <StoryWord active={isStepActive(3)}>born</StoryWord>{' '}
@@ -83,7 +83,7 @@ export function StoryManifesto() {
           >
             <Image
               src="/images/real/hero.png"
-              alt="Feel Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
+              alt="Qasr Laban pistachio milkshake, strawberry creme jar, mango pudding and a gold dessert box on a tiled table"
               width={110}
               height={43}
               className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover/pill:scale-125"

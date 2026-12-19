@@ -118,7 +118,7 @@ export function StickyReviews() {
           </div>
         </div>
 
-        {/* Scroll-linked 3D rotating Feel Laban double-sided stamp seal */}
+        {/* Scroll-linked 3D rotating Qasr Laban double-sided stamp seal */}
         <div
           aria-hidden="true"
           className="col-start-1 row-start-1 size-[clamp(140px,22vw,240px)] will-change-transform [transform-style:preserve-3d]"
@@ -130,9 +130,9 @@ export function StickyReviews() {
             <Image
               src="/images/real/logo.png"
               alt=""
-              width={112}
-              height={140}
-              className="relative w-[56%] object-contain"
+              width={128}
+              height={128}
+              className="relative w-[68%] object-contain"
             />
           </span>
           <span className="absolute inset-0 grid [transform:rotateY(180deg)] place-items-center rounded-[32px] bg-white shadow-2xl [backface-visibility:hidden]">
@@ -141,9 +141,9 @@ export function StickyReviews() {
             <Image
               src="/images/real/logo.png"
               alt=""
-              width={112}
-              height={140}
-              className="relative w-[56%] object-contain"
+              width={128}
+              height={128}
+              className="relative w-[68%] object-contain"
             />
           </span>
         </div>

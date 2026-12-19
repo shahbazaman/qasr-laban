@@ -23,7 +23,7 @@ export default function ProductsPage() {
       <section className="on-blue relative flex min-h-[340px] items-end overflow-hidden bg-brand pt-36 pb-14 text-white md:min-h-[400px] md:pb-16">
         <Image
           src="/images/real/hero.png"
-          alt="Feel Laban menu hero spread"
+          alt="Qasr Laban menu hero spread"
           fill
           priority
           sizes="100vw"

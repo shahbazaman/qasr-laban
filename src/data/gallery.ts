@@ -31,14 +31,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g4',
     src: '/images/real/differentiator.png',
-    alt: 'Guest holding a Feel Laban chocolate bowl',
-    caption: 'Guest holding a Feel Laban chocolate bowl',
+    alt: 'Guest holding a Qasr Laban chocolate bowl',
+    caption: 'Guest holding a Qasr Laban chocolate bowl',
     ratio: '362:400',
   },
   {
     id: 'g5',
     src: '/images/real/mango.jpg',
-    alt: 'Fresh layered mango cup at Feel Laban',
+    alt: 'Fresh layered mango cup at Qasr Laban',
     caption: 'Chilled mango layered dessert cup',
     ratio: '4:5',
   },

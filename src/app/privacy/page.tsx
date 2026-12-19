@@ -5,7 +5,7 @@ import { FooterCompact } from '@/components/layout/FooterCompact';
 
 export const metadata = buildPageMetadata({
   title: 'Privacy Policy',
-  description: 'Privacy policy notice for Feel Laban.',
+  description: 'Privacy policy notice for Qasr Laban.',
   path: '/privacy',
 });
 
