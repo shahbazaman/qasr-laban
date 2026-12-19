@@ -55,7 +55,7 @@ export function StatsStrip() {
     <section ref={ref} className="bg-white py-8 md:py-12">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <h2 className="mb-6 text-center font-display text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
-          <ScrambleText text="A Growing Brand With A Clear Vision" durationMs={950} />
+          <ScrambleText text="A Growing Brand With A Clear Vision" />
         </h2>
 
         <div className="overflow-hidden rounded-[28px] border border-line bg-mist">

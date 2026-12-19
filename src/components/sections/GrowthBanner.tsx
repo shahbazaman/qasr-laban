@@ -1,17 +1,18 @@
 import { PillButton } from '@/components/ui/PillButton';
 import { SplitHeading } from '@/components/motion/SplitHeading';
 import { ScrambleText } from '@/components/motion/ScrambleText';
+import { ColorWipe } from '@/components/motion/ColorWipe';
 
 export function GrowthBanner() {
   return (
-    <section id="franchise" className="on-blue relative isolate py-16 md:py-24">
-      <div className="absolute inset-0 -z-10 bg-brand" />
+    <section id="franchise" className="on-blue relative isolate bg-paper py-16 md:py-24">
+      <ColorWipe className="bg-brand" />
 
       <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="font-display text-[16px] font-bold tracking-[0.08em] text-sun uppercase sm:text-[18px] lg:text-[20px]">
-              <ScrambleText text="Built for growth" durationMs={720} />
+              <ScrambleText text="Built for growth" />
             </p>
             <SplitHeading
               as="h2"

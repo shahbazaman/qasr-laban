@@ -58,7 +58,7 @@ export function StoryManifesto() {
     <section id="about-story" ref={sectionRef} className="overflow-x-clip bg-paper pt-8 pb-6 md:pt-12">
       <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-[72px]">
         <p className="mb-6 font-grotesque text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
-          <ScrambleText text={STORY_MANIFESTO.eyebrow} durationMs={650} />
+          <ScrambleText text={STORY_MANIFESTO.eyebrow} />
         </p>
 
         <p className="relative isolate max-w-[1113px] font-grotesque text-[clamp(1.625rem,3.75vw,3rem)] leading-[1.4] font-bold tracking-[-0.025em] text-brand">

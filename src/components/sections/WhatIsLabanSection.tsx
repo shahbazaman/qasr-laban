@@ -40,7 +40,7 @@ export function WhatIsLabanSection() {
         <RevealBlock delayMs={120} className="mt-6">
           <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-mist p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
             <h2 className="font-display text-[24px] font-extrabold text-brand uppercase">
-              <ScrambleText text={LABAN_INTRO.pillarsLabel} durationMs={700} />
+              <ScrambleText text={LABAN_INTRO.pillarsLabel} />
             </h2>
             <ul className="flex flex-wrap gap-3">
               {LABAN_INTRO.pillars.map((pillar) => (

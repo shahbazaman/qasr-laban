@@ -22,7 +22,7 @@ export function FaqAccordion() {
         {/* Sticky Left Column + Sliding Outlined Counter */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-display text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
-            <ScrambleText text="Frequently Asked Questions" durationMs={860} />
+            <ScrambleText text="Frequently Asked Questions" />
           </p>
 
           <SplitHeading
