@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { FAQS } from '@/data/faqs';
 import { PillButton } from '@/components/ui/PillButton';
 import { SplitHeading } from '@/components/motion/SplitHeading';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -21,7 +22,7 @@ export function FaqAccordion() {
         {/* Sticky Left Column + Sliding Outlined Counter */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-display text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
-            Frequently Asked Questions
+            <ScrambleText text="Frequently Asked Questions" durationMs={860} />
           </p>
 
           <SplitHeading

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { HOME_STATS } from '@/data/pages';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
@@ -54,7 +55,7 @@ export function StatsStrip() {
     <section ref={ref} className="bg-white py-8 md:py-12">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <h2 className="mb-6 text-center font-display text-[16px] font-bold tracking-[0.08em] text-brand uppercase sm:text-[18px] lg:text-[20px]">
-          A Growing Brand With A Clear Vision
+          <ScrambleText text="A Growing Brand With A Clear Vision" durationMs={950} />
         </h2>
 
         <div className="overflow-hidden rounded-[28px] border border-line bg-mist">

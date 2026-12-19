@@ -1,5 +1,6 @@
 import { PillButton } from '@/components/ui/PillButton';
 import { SplitHeading } from '@/components/motion/SplitHeading';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 export function GrowthBanner() {
   return (
@@ -10,7 +11,7 @@ export function GrowthBanner() {
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="font-display text-[16px] font-bold tracking-[0.08em] text-sun uppercase sm:text-[18px] lg:text-[20px]">
-              Built for growth
+              <ScrambleText text="Built for growth" durationMs={720} />
             </p>
             <SplitHeading
               as="h2"

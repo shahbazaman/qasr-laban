@@ -1,25 +1,64 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FEATURED_PRODUCTS } from '@/data/products';
 import { PillButton } from '@/components/ui/PillButton';
 import { SplitHeading } from '@/components/motion/SplitHeading';
 
+const WHEEL_RADIUS = 1080; // virtual circle radius (px) below the top of the cards
+const ANGLE_STEP = 27; // degrees between neighboring cards on the circle
+
 export function ProductsCarousel() {
-  const [index, setIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const pointerStartX = useRef<number | null>(null);
+
+  // Continuous unbounded step so cards ALWAYS travel forward/back along the circle
+  // (4 -> 3 -> 2 -> 1 -> disappears) with zero modulo teleport glitch.
+  const [wheelStep, setWheelStep] = useState(0);
+
+  // 0 = rounded inset blue card entering from bottom, 1 = full-bleed 0px edge gap
+  const [expandProgress, setExpandProgress] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const id = window.requestAnimationFrame(() => setExpandProgress(1));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    let raf = 0;
+
+    const update = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Starts expanding as soon as top enters bottom of screen, reaches 0 gap cleanly before center
+      const start = vh * 0.96;
+      const end = vh * 0.16;
+      const raw = (start - r.top) / Math.max(1, start - end);
+      setExpandProgress(Math.max(0, Math.min(1, raw)));
+    };
+
+    const onScroll = () => {
+      window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   const total = FEATURED_PRODUCTS.length;
+  const activeMod = ((wheelStep % total) + total) % total;
+  const activeProduct = FEATURED_PRODUCTS[activeMod];
 
-  const prev = () => setIndex((i) => (i - 1 + total) % total);
-  const next = () => setIndex((i) => (i + 1) % total);
-
-  const getOffset = (i: number) => {
-    let diff = i - index;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
-  };
+  const prev = () => setWheelStep((s) => s - 1);
+  const next = () => setWheelStep((s) => s + 1);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowLeft') prev();
@@ -40,20 +79,39 @@ export function ProductsCarousel() {
     }
   };
 
-  const activeProduct = FEATURED_PRODUCTS[index];
+  // Build 7 persistent circular slots around wheelStep (-3..+3)
+  const slots = Array.from({ length: 7 }, (_, idx) => wheelStep - 3 + idx);
+
+  // Smooth scroll-linked inset & border radius (margin gap -> 0)
+  const sideGapPct = (1 - expandProgress) * 5.6; // shrinks from ~5.6% each side -> 0%
+  const topRadius = (1 - expandProgress) * 36; // shrinks from 36px -> 0px
 
   return (
     <section
       id="products"
-      className="on-blue relative isolate overflow-hidden py-16 md:py-24"
+      ref={sectionRef}
+      className="on-blue relative isolate overflow-hidden bg-paper py-16 md:py-24"
       onKeyDown={onKeyDown}
       tabIndex={0}
       aria-roledescription="carousel"
       aria-label="Featured products showcase"
     >
-      <div className="absolute inset-0 -z-10 bg-brand" />
+      {/* Expanding electric-blue background layer (starts inset & rounded, becomes 0 gap full-bleed) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 -z-10 bg-brand will-change-[left,right,border-radius]"
+        style={{
+          left: `${sideGapPct}%`,
+          right: `${sideGapPct}%`,
+          borderTopLeftRadius: `${topRadius}px`,
+          borderTopRightRadius: `${topRadius}px`,
+          borderBottomLeftRadius: `${topRadius}px`,
+          borderBottomRightRadius: `${topRadius}px`,
+        }}
+      />
 
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-start justify-between gap-6 px-5 md:px-10 lg:px-[72px]">
+      {/* Section header */}
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-start justify-between gap-6 px-8 md:px-14 lg:px-[72px]">
         <SplitHeading
           as="h2"
           lines={[
@@ -70,9 +128,9 @@ export function ProductsCarousel() {
         </div>
       </div>
 
-      {/* Arc-tilted 3-card stage matching 24s-34s recording frames (image + tilted label underneath) */}
+      {/* TRUE circular Ferris-wheel carousel stage (only top 3 visible; 4->3->2->1->disappear) */}
       <div
-        className="relative mt-[44px] h-[340px] touch-pan-y sm:h-[440px] lg:h-[520px]"
+        className="relative mx-auto mt-[44px] h-[340px] w-full touch-pan-y overflow-hidden sm:h-[440px] lg:h-[520px]"
         aria-label="Featured products"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -83,32 +141,41 @@ export function ProductsCarousel() {
         </p>
 
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/2 flex h-[500px] w-[1280px] origin-top -translate-x-1/2 scale-[0.6] items-center justify-center sm:scale-[0.8] lg:scale-100">
-            {FEATURED_PRODUCTS.map((item, i) => {
-              const offset = getOffset(i);
+          <div className="absolute top-2 left-1/2 h-[500px] w-[1280px] origin-top -translate-x-1/2 scale-[0.58] sm:scale-[0.8] lg:scale-100">
+            {slots.map((slot) => {
+              const offset = slot - wheelStep; // -3 .. +3
+              const angle = offset * ANGLE_STEP; // exact angle on circle
+              const productIndex = ((slot % total) + total) % total;
+              const item = FEATURED_PRODUCTS[productIndex];
               const isCenter = offset === 0;
-              const rotateDeg = offset * 20;
-              const translateX = offset * 485;
-              const translateY = Math.abs(offset) * 92;
-              const scale = isCenter ? 1 : 0.9;
+              const isVisible = Math.abs(offset) <= 1;
+              const isEdgeTransition = Math.abs(offset) === 2;
 
               return (
                 <button
-                  key={item.id}
+                  key={slot}
                   type="button"
-                  onClick={() => {
-                    if (offset === -1) prev();
-                    if (offset === 1) next();
-                  }}
                   aria-label={item.name}
-                  className="group absolute flex w-[360px] flex-col items-center bg-transparent transition-all duration-[850ms] ease-[var(--ease-out-expo)] focus-visible:outline-white"
+                  aria-hidden={Math.abs(offset) > 1}
+                  tabIndex={isCenter ? 0 : -1}
+                  onClick={() => {
+                    if (offset > 0) setWheelStep((s) => s + 1);
+                    if (offset < 0) setWheelStep((s) => s - 1);
+                  }}
+                  className="group absolute top-0 left-1/2 -ml-[180px] flex w-[360px] flex-col items-center bg-transparent transition-[transform,opacity] duration-[850ms] ease-[var(--ease-out-expo)] will-change-transform focus-visible:outline-white"
                   style={{
-                    transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotateDeg}deg) scale(${scale})`,
-                    zIndex: isCenter ? 10 : 0,
-                    opacity: Math.abs(offset) > 1 ? 0 : isCenter ? 1 : 0.94,
+                    transformOrigin: `50% ${WHEEL_RADIUS}px`,
+                    transform: `rotate(${angle}deg)`,
+                    zIndex: isCenter ? 10 : isVisible ? 5 : 1,
+                    opacity: isVisible ? 1 : isEdgeTransition ? 0.5 : 0,
+                    pointerEvents: Math.abs(offset) <= 1 ? 'auto' : 'none',
                   }}
                 >
-                  <div className="relative aspect-[571/640] w-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
+                  <div
+                    className={`relative aspect-[571/630] w-full transition-transform duration-500 ease-[var(--ease-out-expo)] ${
+                      isCenter ? 'scale-100 group-hover:scale-[1.04]' : 'scale-[0.93]'
+                    }`}
+                  >
                     <Image
                       src={item.image}
                       alt={item.alt}
@@ -129,7 +196,7 @@ export function ProductsCarousel() {
         </div>
       </div>
 
-      {/* Twin spinning white starburst arrow buttons directly below center label */}
+      {/* Twin spinning white starburst arrow buttons directly below center card */}
       <div className="relative z-20 mt-2 flex items-center justify-center gap-6">
         <button
           type="button"

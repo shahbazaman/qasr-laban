@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-export function ScrambleText({ text, className = '' }: { text: string; className?: string }) {
+export function ScrambleText({
+  text,
+  className = '',
+  durationMs = 820,
+}: {
+  text: string;
+  className?: string;
+  durationMs?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(text);
   const started = useRef(false);
@@ -14,38 +22,47 @@ export function ScrambleText({ text, className = '' }: { text: string; className
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    let timer = 0;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting || started.current) return;
         started.current = true;
         observer.disconnect();
 
+        const intervalMs = 32;
+        const totalFrames = Math.max(18, Math.round(durationMs / intervalMs));
         let frame = 0;
-        const total = Math.max(18, text.length * 1.4);
-        const timer = window.setInterval(() => {
+
+        timer = window.setInterval(() => {
           frame += 1;
-          const settled = Math.floor((frame / total) * text.length);
+          const settledCount = Math.floor((frame / totalFrames) * text.length);
           const next = text
             .split('')
             .map((ch, idx) => {
-              if (ch === ' ' || ch === '?' || ch === ',' || ch === '.') return ch;
-              if (idx < settled) return ch;
-              return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              if (!/[A-Za-z0-9]/.test(ch)) return ch;
+              if (idx < settledCount) return ch;
+              const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              return ch === ch.toLowerCase() ? glyph.toLowerCase() : glyph;
             })
             .join('');
+
           setDisplay(next);
-          if (frame >= total) {
+          if (frame >= totalFrames) {
             window.clearInterval(timer);
             setDisplay(text);
           }
-        }, 28);
+        }, intervalMs);
       },
-      { threshold: 0.4 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [text]);
+    return () => {
+      observer.disconnect();
+      if (timer) window.clearInterval(timer);
+    };
+  }, [text, durationMs]);
 
   return (
     <span ref={ref} className={className} aria-label={text}>
