@@ -22,9 +22,9 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="Journal & Guides"
-        title="Our Blog"
-        subtitle="Short reads covering classic laban traditions, flavour pairings, and expansion stories."
+        eyebrow="GUIDES & FLAVOURS"
+        title="OUR BLOG"
+        subtitle="Menu guides, flavour picks and where to find Feel Laban."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]}
       />
 

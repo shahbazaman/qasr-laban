@@ -2,6 +2,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 import { FooterCompact } from '@/components/layout/FooterCompact';
 import { FranchiseForm } from '@/components/interactive/FranchiseForm';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 export const metadata = buildPageMetadata({
   title: 'Franchise',
@@ -29,14 +30,14 @@ export default function FranchisePage() {
       <section id="enquiry" className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[920px] px-5 md:px-10">
           <div className="mb-10">
-            <p className="text-xs font-bold tracking-[0.16em] text-brand uppercase">
-              Four-Step Application
+            <p className="font-display text-[15px] font-bold tracking-[0.12em] text-brand uppercase">
+              <ScrambleText text="FRANCHISE ENQUIRY FORM" />
             </p>
             <h2
               className="font-display-cond mt-2 leading-[1.02] text-brand"
               style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
             >
-              Franchise Enquiry Form
+              Become a Feel Laban Partner
             </h2>
             <p className="mt-3 text-[16px] text-brand/85">
               Share your target city, background, and site details below. All fields marked with *

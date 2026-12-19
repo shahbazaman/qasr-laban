@@ -62,12 +62,13 @@ export function FaqAccordion() {
           </div>
         </div>
 
-        {/* Right Smooth Grid-Row Accordion List */}
+        {/* Right Smooth Grid-Row Accordion List with Staggered Word Reveal */}
         <ul className="flex flex-col gap-3 [perspective:1200px]">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${item.id}-panel`;
             const buttonId = `${item.id}-btn`;
+            const words = item.answer.split(' ');
 
             return (
               <li
@@ -126,8 +127,18 @@ export function FaqAccordion() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-6 pl-[4.75rem] text-[15px] leading-[1.65] text-white/90 md:px-7 md:pb-7 md:pl-[5.25rem]">
-                      {item.answer}
+                    <p className="px-5 pb-6 pl-[4.75rem] text-[15px] leading-[1.65] text-white/92 md:px-7 md:pb-7 md:pl-[5.25rem]">
+                      {words.map((word, wIdx) => (
+                        <span
+                          key={wIdx}
+                          className={`mr-[0.28em] inline-block transition-[opacity,translate] duration-500 ease-[var(--ease-out-expo)] ${
+                            isOpen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                          }`}
+                          style={{ transitionDelay: isOpen ? `${Math.min(wIdx * 12, 260)}ms` : '0ms' }}
+                        >
+                          {word}
+                        </span>
+                      ))}
                     </p>
                   </div>
                 </div>

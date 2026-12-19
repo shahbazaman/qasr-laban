@@ -70,9 +70,9 @@ export function ProductsCarousel() {
         </div>
       </div>
 
-      {/* Exact scaled 1280px arc stage */}
+      {/* Arc-tilted 3-card stage matching 24s-34s recording frames (image + tilted label underneath) */}
       <div
-        className="relative mt-[50px] h-[290px] touch-pan-y sm:h-[400px] lg:h-[510px]"
+        className="relative mt-[44px] h-[340px] touch-pan-y sm:h-[440px] lg:h-[520px]"
         aria-label="Featured products"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -83,14 +83,14 @@ export function ProductsCarousel() {
         </p>
 
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/2 flex h-[500px] w-[1280px] origin-top -translate-x-1/2 scale-[0.58] items-center justify-center sm:scale-[0.78] lg:scale-100">
+          <div className="absolute top-0 left-1/2 flex h-[500px] w-[1280px] origin-top -translate-x-1/2 scale-[0.6] items-center justify-center sm:scale-[0.8] lg:scale-100">
             {FEATURED_PRODUCTS.map((item, i) => {
               const offset = getOffset(i);
               const isCenter = offset === 0;
-              const rotateDeg = offset * 18;
-              const translateX = offset * 430;
-              const translateY = Math.abs(offset) * 86;
-              const scale = isCenter ? 1 : 0.88;
+              const rotateDeg = offset * 20;
+              const translateX = offset * 485;
+              const translateY = Math.abs(offset) * 92;
+              const scale = isCenter ? 1 : 0.9;
 
               return (
                 <button
@@ -101,24 +101,27 @@ export function ProductsCarousel() {
                     if (offset === 1) next();
                   }}
                   aria-label={item.name}
-                  className="absolute w-[390px] overflow-hidden rounded-[36px] bg-transparent transition-all duration-700 ease-[var(--ease-out-expo)] focus-visible:outline-white"
+                  className="group absolute flex w-[360px] flex-col items-center bg-transparent transition-all duration-[850ms] ease-[var(--ease-out-expo)] focus-visible:outline-white"
                   style={{
                     transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotateDeg}deg) scale(${scale})`,
                     zIndex: isCenter ? 10 : 0,
-                    opacity: Math.abs(offset) > 1 ? 0 : isCenter ? 1 : 0.9,
+                    opacity: Math.abs(offset) > 1 ? 0 : isCenter ? 1 : 0.94,
                   }}
                 >
-                  <div className="relative aspect-[571/688] w-full">
+                  <div className="relative aspect-[571/640] w-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
                     <Image
                       src={item.image}
                       alt={item.alt}
                       fill
-                      sizes="390px"
-                      className="object-contain drop-shadow-[0_30px_50px_rgba(0,22,74,0.3)]"
+                      sizes="360px"
+                      className="object-contain drop-shadow-[0_32px_48px_rgba(0,18,68,0.34)]"
                       draggable={false}
                       priority={isCenter}
                     />
                   </div>
+                  <span className="mt-2 block font-display text-[36px] leading-none font-black tracking-[0.02em] text-white uppercase">
+                    {item.name}
+                  </span>
                 </button>
               );
             })}
@@ -126,21 +129,21 @@ export function ProductsCarousel() {
         </div>
       </div>
 
-      {/* Starburst arrow buttons verbatim */}
-      <div className="relative z-20 mt-4 flex items-center justify-center gap-6 lg:mt-2">
+      {/* Twin spinning white starburst arrow buttons directly below center label */}
+      <div className="relative z-20 mt-2 flex items-center justify-center gap-6">
         <button
           type="button"
           onClick={prev}
           aria-label="Previous product"
-          className="group relative grid size-[60px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
+          className="group relative grid size-[56px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
         >
-          <span className="relative grid size-[60px] shrink-0 -scale-x-100 place-items-center">
+          <span className="relative grid size-[56px] shrink-0 -scale-x-100 place-items-center">
             <Image
               src="/svg/star-60-white.svg"
               alt=""
-              width={60}
-              height={60}
-              className="absolute inset-0 size-[60px] motion-safe:animate-star-ccw"
+              width={56}
+              height={56}
+              className="absolute inset-0 size-[56px] motion-safe:animate-star-ccw"
             />
             <Image
               src="/svg/arrow-60-blue.svg"
@@ -156,15 +159,15 @@ export function ProductsCarousel() {
           type="button"
           onClick={next}
           aria-label="Next product"
-          className="group relative grid size-[60px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
+          className="group relative grid size-[56px] place-items-center transition-[scale] duration-300 ease-[var(--ease-out-expo)] hover:scale-110 active:scale-95"
         >
-          <span className="relative grid size-[60px] shrink-0 place-items-center">
+          <span className="relative grid size-[56px] shrink-0 place-items-center">
             <Image
               src="/svg/star-60-white.svg"
               alt=""
-              width={60}
-              height={60}
-              className="absolute inset-0 size-[60px] motion-safe:animate-star-ccw"
+              width={56}
+              height={56}
+              className="absolute inset-0 size-[56px] motion-safe:animate-star-ccw"
             />
             <Image
               src="/svg/arrow-60-blue.svg"
