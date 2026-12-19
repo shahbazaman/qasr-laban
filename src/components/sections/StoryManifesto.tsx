@@ -133,9 +133,35 @@ export function StoryManifesto() {
 
         <div className="mt-10 border-t border-line pt-8 lg:mt-12 lg:pt-10">
           <div className="max-w-7xl space-y-5 font-grotesque text-[18px] leading-[1.6] font-medium text-pretty text-brand sm:text-[20px]">
-            {STORY_MANIFESTO.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
+            <p>
+              <a
+                href="https://www.instagram.com/qasr_laban/reels/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
+              >
+                Qasr Laban
+              </a>{' '}
+              is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu,
+              reachable via their central helpline at{' '}
+              <a
+                href="tel:+917736171519"
+                className="font-bold underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
+              >
+                +91 77361 71519
+              </a>{' '}
+              and online on{' '}
+              <a
+                href="https://www.instagram.com/qasr_laban/?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
+              >
+                Qasr Laban Official Instagram
+              </a>
+              . Known for creamy milk puddings and viral Middle Eastern treats, the brand offers
+              dine-in, takeaway, and delivery through Swiggy and Zomato.
+            </p>
           </div>
           <div className="mt-8">
             <PillButton href={STORY_MANIFESTO.ctaHref} variant="blue" className="w-[170px]">

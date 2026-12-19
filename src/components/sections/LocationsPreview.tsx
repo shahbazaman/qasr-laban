@@ -59,7 +59,10 @@ export function LocationsPreview() {
                       {store.name}
                     </span>
                     <span className="relative text-[13px] font-medium text-muted sm:ml-auto sm:text-right sm:text-[18px]">
-                      {store.state === 'UK' ? 'UK' : store.city}
+                      {store.city}
+                      <span className="mt-0.5 block text-[12px] font-normal text-muted/80 sm:text-[13px]">
+                        {store.hours}
+                      </span>
                     </span>
                   </span>
 

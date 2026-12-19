@@ -25,7 +25,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Talk to Us"
         title="Get in Touch"
-        subtitle="Questions about our outlets, feedback on a recent visit, or interest in partnering? Reach us directly."
+        subtitle="Reach Qasr Laban's central helpline (+91 77361 71519), follow our Official Instagram, or order via dine-in, takeaway, Swiggy, and Zomato."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]}
       />
 
@@ -45,7 +45,7 @@ export default function ContactPage() {
               <div className="rounded-3xl border border-brand/25 bg-white p-6">
                 <Phone className="h-5 w-5 text-brand" aria-hidden="true" />
                 <h3 className="mt-3 text-xs font-bold tracking-[0.12em] text-brand/70 uppercase">
-                  Phone
+                  Central Helpline
                 </h3>
                 <a
                   href={SITE.phoneHref}
@@ -121,7 +121,7 @@ export default function ContactPage() {
           <h2 className="font-display-cond mb-5 text-4xl text-brand">Find Us</h2>
           <div className="overflow-hidden rounded-[28px] border border-brand/25 bg-brand-soft">
             <iframe
-              title="Placeholder HQ map location"
+              title="Qasr Laban Kondotty map location"
               src={SITE.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

@@ -45,7 +45,8 @@ export default function StoresPage() {
             Our Locations
           </h1>
           <p className="mt-3 max-w-xl text-[17px] text-white/90">
-            Browse our directory of outlets across 7 regions and open instant map directions.
+            Browse our verified outlets across Kerala — starting with Kondotty — complete with
+            addresses, contact numbers, operating hours, and Google Maps links.
           </p>
         </div>
       </section>

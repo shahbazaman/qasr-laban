@@ -84,7 +84,7 @@ export function AboutUsExperience() {
       <PageHero
         eyebrow="ABOUT US"
         title="OUR STORY"
-        subtitle="Qasr Laban was born in India in 2025 out of a shared love for desserts."
+        subtitle="An Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
       />
 
@@ -147,13 +147,40 @@ export function AboutUsExperience() {
                 first wave of Qasr Laban franchise partners.
               </p>
               <p>
-                Today, Qasr Laban has grown to more than 90 outlets across 60+ cities, with over 100
-                signed outlets and a team of more than 400 people across India. With a presence in
-                the UK, we&apos;re bringing people from different parts of the world together over
-                their love for great desserts.
+                <a
+                  href="https://www.instagram.com/qasr_laban/reels/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
+                >
+                  Qasr Laban
+                </a>{' '}
+                is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil
+                Nadu, reachable via their central helpline at{' '}
+                <a
+                  href="tel:+917736171519"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
+                >
+                  +91 77361 71519
+                </a>{' '}
+                and online on{' '}
+                <a
+                  href="https://www.instagram.com/qasr_laban/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
+                >
+                  Qasr Laban Official Instagram
+                </a>
+                .
+              </p>
+              <p>
+                Known for creamy milk puddings and viral Middle Eastern treats, the brand offers
+                dine-in, takeaway, and delivery through Swiggy and Zomato.
               </p>
               <p className="font-semibold text-brand">
-                With our sights set on 1,000 outlets worldwide, our vision remains simple:
+                From Kondotty and Kozhikode to Kochi, Thrissur, and Thiruvananthapuram, our
+                vision remains simple:
               </p>
             </div>
 

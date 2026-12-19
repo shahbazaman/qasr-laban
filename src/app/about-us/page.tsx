@@ -4,7 +4,7 @@ import { AboutUsExperience } from '@/components/sections/AboutUsExperience';
 export const metadata = buildPageMetadata({
   title: 'About Us | Our Story & Vision',
   description:
-    'Learn how Qasr Laban brought Egyptian dessert traditions to 90+ outlets across 60+ cities.',
+    'Qasr Laban is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu.',
   path: '/about-us',
 });
 

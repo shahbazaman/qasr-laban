@@ -22,7 +22,7 @@ export default function FranchisePage() {
       <PageHero
         eyebrow="Partner With Us"
         title="Why Qasr Laban?"
-        subtitle="Join over 90+ vibrant dessert counters backed by standardized cold-chain recipes, unmistakable royal-blue identity, and hands-on launch support."
+        subtitle="Join 30+ vibrant dessert outlets across Kerala and Tamil Nadu backed by creamy Egyptian-inspired recipes, bold royal-blue identity, and hands-on launch support."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Franchise' }]}
         cta={{ label: 'Jump to Enquiry Form', href: '#enquiry' }}
       />

@@ -1,14 +1,14 @@
 export const HOME_STATS = [
-  { value: 90, suffix: '+', label: 'Outlets' },
-  { value: 60, suffix: '+', label: 'Cities' },
+  { value: 30, suffix: '+', label: 'Outlets' },
+  { value: 11, suffix: '+', label: 'Districts' },
   { value: 26, suffix: '', label: 'Signature Products' },
 ] as const;
 
 export const STORY_MANIFESTO = {
   eyebrow: 'Our Story',
   paragraphs: [
-    'We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
-    'Today, our menu brings together dessert traditions from different parts of the world, alongside the signature creations that made Qasr Laban a favourite in the first place.',
+    'Qasr Laban is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu, reachable via their central helpline at +91 77361 71519 and online on Qasr Laban Official Instagram.',
+    'Known for creamy milk puddings and viral Middle Eastern treats, the brand offers dine-in, takeaway, and delivery through Swiggy and Zomato.',
   ],
   ctaLabel: 'Read Our Story',
   ctaHref: '/about-us',
@@ -74,16 +74,16 @@ export const ABOUT_CONTENT = {
   heroTitle: 'About Us',
   heroSubtitle: 'Egyptian dessert traditions reimagined for dessert lovers across India and beyond.',
   blockquote: "India's favourite laban today. The world's favourite tomorrow.",
-  narrativeTitle: 'Born in India in 2025, growing across 60+ cities',
+  narrativeTitle: 'Egyptian-inspired desserts across 30+ outlets in Kerala & Tamil Nadu',
   narrativeParagraphs: [
-    'Qasr Laban was born in India in 2025, when a group of friends set out to share their love for Egyptian desserts with people across the country. We began developing our own recipes, pairing the rich, creamy base of laban with flavours we knew people would love.',
-    'Today our growing network spans 90+ outlets across 60+ cities, with 100+ signed outlets and a 400+ strong team committed to consistency, freshness and joyful counter service.',
+    'Qasr Laban is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu, reachable via their central helpline at +91 77361 71519 and online on Qasr Laban Official Instagram.',
+    'Known for creamy milk puddings and viral Middle Eastern treats, the brand offers dine-in, takeaway, and delivery through Swiggy and Zomato.',
   ],
   metrics: [
-    { value: '90+', label: 'Open Outlets' },
-    { value: '60+', label: 'Cities Reached' },
-    { value: '100+', label: 'Signed Outlets' },
-    { value: '400+', label: 'Team Members' },
+    { value: '30+', label: 'Outlets' },
+    { value: '2', label: 'States' },
+    { value: '26+', label: 'Menu Treats' },
+    { value: '3', label: 'Ways to Order' },
   ],
   possibilitiesTitle: 'One Concept. Endless Possibilities.',
   possibilitiesBody:

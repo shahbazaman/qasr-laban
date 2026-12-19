@@ -11,7 +11,7 @@ export const FAQS: FaqItem[] = [
     number: '01',
     question: 'What is Qasr Laban?',
     answer:
-      'Qasr Laban is an Indian-born dessert brand with roots in Egyptian dessert traditions and flavours from around the world. From creamy puddings and signature cakes to thick shakes, our menu brings familiar favourites together with new ways to enjoy dessert.',
+      'Qasr Laban is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu, reachable via our central helpline at +91 77361 71519 and on Qasr Laban Official Instagram. Known for creamy milk puddings and viral Middle Eastern treats, we offer dine-in, takeaway, and delivery through Swiggy and Zomato.',
   },
   {
     id: 'faq-2',
@@ -32,7 +32,7 @@ export const FAQS: FaqItem[] = [
     number: '04',
     question: 'Where can I find a Qasr Laban outlet?',
     answer:
-      'We have 90+ outlets across 60+ cities. Use our Outlet Locator to search by state, city, area or outlet name and find your nearest Qasr Laban store.',
+      'We have 30+ outlets across Kerala and Tamil Nadu. Call our central helpline at +91 77361 71519 or use our Outlet Locator to search by district, city, area or outlet name and find your nearest Qasr Laban store.',
   },
   {
     id: 'faq-5',

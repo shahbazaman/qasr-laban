@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
             INDIA&apos;S FAVOURITE LABAN
           </div>
           <div style={{ fontSize: 30, opacity: 0.9, maxWidth: 820 }}>
-            Creamy puddings, rich soaked cakes, and thick shakes crafted for joyful sharing.
+            Egyptian-inspired creamy milk puddings &amp; viral treats across 30+ outlets in Kerala &amp; Tamil Nadu.
           </div>
         </div>
         <div style={{ fontSize: 20, opacity: 0.72 }}>Design-Study Clone · Next.js &amp; Vercel</div>

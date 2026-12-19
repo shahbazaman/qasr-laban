@@ -33,9 +33,9 @@ export function GrowthBanner() {
         </div>
 
         <p className="mt-4 max-w-[800px] text-[16px] leading-[1.6] text-white opacity-90">
-          From our beginnings in India to our growing international presence, Qasr Laban is taking
-          its own approach to dessert to new cities and countries. We are building a global dessert
-          brand with a taste of its own.
+          From Kondotty and Kozhikode to Kochi, Thrissur, and Tamil Nadu, Qasr Laban brings
+          Egyptian-inspired creamy milk puddings and viral Middle Eastern treats via dine-in,
+          takeaway, Swiggy, and Zomato.
         </p>
       </div>
     </section>
