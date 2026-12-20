@@ -2,34 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { ArtPlate, type PlateMood } from '@/components/ui/ArtPlate';
-
-interface LookbookPlate {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  mood: PlateMood;
-}
-
-const PLATES: LookbookPlate[] = [
-  { id: 'l1', index: 'PLATE 01', title: 'Saffron & Mango Muhallabia', subtitle: 'Chilled golden custard layered with mango compote.', mood: 'saffron' },
-  { id: 'l2', index: 'PLATE 02', title: 'Fazea Ganache Pour', subtitle: 'Milk-soaked dark cocoa sponge finished warm.', mood: 'cocoa' },
-  { id: 'l3', index: 'PLATE 03', title: 'Pistachio Koshari Crunch', subtitle: 'Toasted kunafa threads and aromatic green butter.', mood: 'pistachio' },
-  { id: 'l4', index: 'PLATE 04', title: 'Layalee Velvet Box', subtitle: 'Mascarpone cloud with crimson velvet crumbs.', mood: 'velvet' },
-  { id: 'l5', index: 'PLATE 05', title: 'Caramel Biscuit Shake', subtitle: 'Extra-thick cold-spun caramel with spiced crunch.', mood: 'caramel' },
-  { id: 'l6', index: 'PLATE 06', title: 'Kondotty After Midnight', subtitle: 'Soft amber light and chilled takeaway boxes.', mood: 'obsidian' },
-  { id: 'l7', index: 'PLATE 07', title: 'Creme De La Creme', subtitle: 'Pistachio cream dressed with macerated berries.', mood: 'pistachio' },
-  { id: 'l8', index: 'PLATE 08', title: 'Classic Milk Study', subtitle: 'The slow-steeped base behind every layered bowl.', mood: 'cream' },
-  { id: 'l9', index: 'PLATE 09', title: 'Golden Saffron Reserve', subtitle: 'Steeped overnight in small kitchen batches.', mood: 'saffron' },
-];
+import { GALLERY_ITEMS } from '@/data/gallery';
 
 export function GalleryGridLightbox() {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const total = PLATES.length;
+  const total = GALLERY_ITEMS.length;
 
   const openAt = (idx: number, el: HTMLButtonElement) => {
     lastTriggerRef.current = el;
@@ -40,6 +21,9 @@ export function GalleryGridLightbox() {
     setActiveIdx(null);
     window.setTimeout(() => lastTriggerRef.current?.focus(), 20);
   };
+
+  const prev = () => setActiveIdx((i) => (i === null ? null : (i - 1 + total) % total));
+  const next = () => setActiveIdx((i) => (i === null ? null : (i + 1) % total));
 
   useEffect(() => {
     if (activeIdx === null) return;
@@ -63,36 +47,40 @@ export function GalleryGridLightbox() {
     };
   }, [activeIdx, total]);
 
-  const current = activeIdx !== null ? PLATES[activeIdx] : null;
+  const current = activeIdx !== null ? GALLERY_ITEMS[activeIdx] : null;
 
   return (
-    <section className="bg-alabaster py-16 text-espresso md:py-24">
-      <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PLATES.map((plate, idx) => (
+    <section className="bg-white py-14 md:py-20">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {GALLERY_ITEMS.map((item, idx) => (
             <button
-              key={plate.id}
+              key={item.id}
               type="button"
               onClick={(e) => openAt(idx, e.currentTarget)}
-              className="group border border-espresso/14 bg-ivory p-3 text-left transition-all duration-300 hover:border-bronze"
+              data-cursor="OPEN"
+              className="group relative aspect-[4/5] w-full overflow-hidden rounded-[26px] border border-brand/20 bg-brand-soft text-left focus-visible:outline-offset-4"
             >
-              <ArtPlate
-                mood={plate.mood}
-                variant={idx % 3 === 1 ? 'arch' : 'rect'}
-                indexLabel={plate.index}
-                title={plate.title}
-                subtitle={plate.subtitle}
-                className="aspect-[4/5] w-full transition-transform duration-700 ease-[var(--ease-palace)] group-hover:scale-[1.015]"
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#011c4f]/80 via-[#011c4f]/30 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <p className="text-sm font-semibold text-white">{item.caption}</p>
+              </div>
             </button>
           ))}
         </div>
 
-        <p className="mt-10 text-center font-mono text-[11px] tracking-[0.16em] text-umber uppercase">
-          {total} Editorial Study Plates · Replace slots via ASSETS_TODO.md
+        <p className="mt-10 text-center text-xs font-bold tracking-[0.14em] text-brand/60 uppercase">
+          Showing {total} / {total} Moments · Click any photo to expand
         </p>
       </div>
 
+      {/* Fullscreen royal-blue blurred Lightbox (portaled to body above sticky header) */}
       {current &&
         activeIdx !== null &&
         typeof document !== 'undefined' &&
@@ -100,52 +88,55 @@ export function GalleryGridLightbox() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Lookbook viewer"
-            className="fixed inset-0 z-[100] flex flex-col justify-between bg-obsidian/96 p-5 text-[#f5f0e6] backdrop-blur-md md:p-8"
+            aria-label="Gallery image viewer"
+            className="fixed inset-0 z-[100] flex flex-col justify-between bg-brand/94 p-5 text-white backdrop-blur-md md:p-8"
           >
+            {/* Top bar */}
             <div className="flex items-center justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setActiveIdx((activeIdx - 1 + total) % total)}
-                aria-label="Previous plate"
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#f5f0e6]/25 text-[#f5f0e6] transition-colors hover:border-gold hover:text-gold"
+                onClick={prev}
+                aria-label="Previous image"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white hover:text-brand"
               >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => setActiveIdx((activeIdx + 1) % total)}
-                aria-label="Next plate"
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#f5f0e6]/25 text-[#f5f0e6] transition-colors hover:border-gold hover:text-gold"
+                onClick={next}
+                aria-label="Next image"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white hover:text-brand"
               >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={close}
                 aria-label="Close lightbox"
-                className="inline-flex h-11 w-11 items-center justify-center bg-gold text-obsidian"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-transform hover:scale-105"
               >
-                <X className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mx-auto my-4 w-full max-w-[460px]">
-              <ArtPlate
-                mood={current.mood}
-                variant="arch"
-                indexLabel={current.index}
-                title={current.title}
-                subtitle={current.subtitle}
-                className="aspect-[4/5] w-full"
+            {/* Image center */}
+            <div className="relative mx-auto my-4 flex h-[68vh] w-full max-w-[680px] items-center justify-center">
+              <Image
+                src={current.src}
+                alt={current.alt}
+                fill
+                sizes="(max-width: 768px) 92vw, 680px"
+                className="rounded-3xl object-contain"
+                priority
               />
             </div>
 
-            <div className="mx-auto flex w-full max-w-[960px] items-center justify-between border-t border-[#f5f0e6]/16 pt-4">
-              <p className="text-sm text-linen">{current.subtitle}</p>
-              <p className="font-mono text-[12px] tracking-[0.14em] text-gold tabular-nums">
-                {String(activeIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            {/* Bottom caption + counter */}
+            <div className="mx-auto flex w-full max-w-[960px] flex-col items-start justify-between gap-2 border-t border-white/25 pt-4 sm:flex-row sm:items-center">
+              <p className="text-sm font-medium text-white/95 md:text-base">{current.caption}</p>
+              <p className="font-display-cond text-2xl tracking-[0.06em] text-white tabular-nums">
+                {activeIdx + 1} / {total}
               </p>
             </div>
           </div>,

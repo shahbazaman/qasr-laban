@@ -1,8 +1,8 @@
 {
-  "name": "qasr-laban-atelier",
+  "name": "laban-house-clone",
   "version": "1.0.0",
   "private": true,
-  "description": "Qasr Laban Atelier — Egyptian-inspired dessert house across Kerala and Tamil Nadu (Next.js App Router, TypeScript, Tailwind CSS v4).",
+  "description": "Design-study clone of feellaban.com built with Next.js App Router, TypeScript, and Tailwind CSS v4 (placeholder assets, Vercel-ready).",
   "engines": {
     "node": ">=20"
   },

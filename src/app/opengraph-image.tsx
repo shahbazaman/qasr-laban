@@ -3,7 +3,7 @@ import { SITE } from '@/data/site';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = `${SITE.name} — Egyptian-Inspired Dessert Lounges in Kerala & Tamil Nadu`;
+export const alt = `${SITE.name} — Creamy Laban Desserts & Thick Shakes`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -15,46 +15,24 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0f1412',
+          backgroundColor: '#015de6',
           padding: '72px',
-          color: '#f5f0e6',
-          border: '2px solid rgba(223, 177, 91, 0.35)',
-          fontFamily: 'Georgia, serif',
+          color: '#ffffff',
+          fontFamily: 'sans-serif',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: 22,
-            letterSpacing: 6,
-            color: '#dfb15b',
-            fontFamily: 'sans-serif',
-          }}
-        >
-          <span>QASR LABAN</span>
-          <span>KONDOTTY · KERALA &amp; TN</span>
+        <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 6, opacity: 0.85 }}>
+          {SITE.name.toUpperCase()}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 86, lineHeight: 0.98, fontStyle: 'italic' }}>
-            Chilled milk, layered
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ fontSize: 92, fontWeight: 900, lineHeight: 0.95 }}>
+            INDIA&apos;S FAVOURITE LABAN
           </div>
-          <div style={{ fontSize: 86, lineHeight: 0.98 }}>like Cairo at midnight.</div>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 26,
-              color: '#b8b0a2',
-              maxWidth: 820,
-              fontFamily: 'sans-serif',
-              marginTop: 8,
-            }}
-          >
-            30+ dessert lounges · Dine-in, takeaway, Swiggy &amp; Zomato · {SITE.phoneDisplay}
+          <div style={{ fontSize: 30, opacity: 0.9, maxWidth: 820 }}>
+            Egyptian-inspired creamy milk puddings &amp; viral treats across 30+ outlets in Kerala &amp; Tamil Nadu.
           </div>
         </div>
-        <div style={{ width: '100%', height: 2, backgroundColor: 'rgba(223, 177, 91, 0.45)' }} />
+        <div style={{ fontSize: 20, opacity: 0.72 }}>Design-Study Clone · Next.js &amp; Vercel</div>
       </div>
     ),
     { ...size }

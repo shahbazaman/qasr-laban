@@ -1,22 +1,9 @@
 'use client';
 
 import { useMemo } from 'react';
+import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { PRODUCT_CATEGORIES, PRODUCTS, type ProductCategory } from '@/data/products';
-import { ArtPlate, type PlateMood } from '@/components/ui/ArtPlate';
-
-function moodForCategory(cat: string, name: string): PlateMood {
-  const n = `${cat} ${name}`.toLowerCase();
-  if (n.includes('mango') || n.includes('saffron')) return 'saffron';
-  if (n.includes('pistachio') || n.includes('green') || n.includes('kunafa') || n.includes('creme'))
-    return 'pistachio';
-  if (n.includes('velvet') || n.includes('berry')) return 'velvet';
-  if (n.includes('caramel') || n.includes('lotus') || n.includes('biscuit') || n.includes('salankatia'))
-    return 'caramel';
-  if (n.includes('choc') || n.includes('cocoa') || n.includes('nutella') || n.includes('brownie') || n.includes('oreo') || n.includes('tiramisu') || n.includes('fazea'))
-    return 'cocoa';
-  return 'cream';
-}
 
 export function ProductsCatalog() {
   const searchParams = useSearchParams();
@@ -55,13 +42,13 @@ export function ProductsCatalog() {
   }, [activeCategory]);
 
   return (
-    <section className="bg-alabaster py-16 text-espresso md:py-24">
-      <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-        {/* Sharp editorial category tabs */}
+    <section className="bg-white py-14 md:py-20">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10">
+        {/* Filter Pill Bar */}
         <div
           role="tablist"
           aria-label="Filter menu by category"
-          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto border-b border-espresso/14 px-5 pb-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+          className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 pb-3 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
         >
           {PRODUCT_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
@@ -72,69 +59,73 @@ export function ProductsCatalog() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`inline-flex shrink-0 items-center gap-2 border px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-all duration-200 ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
                   active
-                    ? 'border-espresso bg-espresso text-[#f5f0e6]'
-                    : 'border-espresso/18 bg-ivory text-espresso hover:border-bronze hover:text-bronze'
+                    ? 'border-brand bg-brand text-white shadow-sm'
+                    : 'border-brand/25 bg-white text-brand hover:border-brand hover:bg-brand-soft'
                 }`}
               >
                 <span>{cat}</span>
-                <span className={active ? 'text-gold' : 'text-umber'}>
-                  {String(counts[cat] ?? 0).padStart(2, '0')}
+                <span
+                  className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums ${
+                    active ? 'bg-white text-brand' : 'bg-brand-soft text-brand'
+                  }`}
+                >
+                  {counts[cat] ?? 0}
                 </span>
               </button>
             );
           })}
         </div>
 
-        <p
-          className="mt-6 font-mono text-[11px] tracking-[0.14em] text-umber uppercase"
-          aria-live="polite"
-        >
+        {/* Status line */}
+        <p className="mt-6 text-xs font-semibold tracking-[0.1em] text-brand/70 uppercase" aria-live="polite">
           Showing {filtered.length} {filtered.length === 1 ? 'creation' : 'creations'}
-          {activeCategory !== 'All' ? ` · ${activeCategory}` : ''}
+          {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
         </p>
 
+        {/* 3-Column Product Grid */}
         {filtered.length === 0 ? (
-          <div className="mt-10 border border-dashed border-espresso/25 bg-ivory p-12 text-center">
-            <h2 className="font-display-serif text-3xl text-espresso">No items in this category</h2>
-            <p className="mt-2 text-sm text-umber">Switch back to browse the full menu.</p>
+          <div className="mt-10 rounded-3xl border border-dashed border-brand/35 bg-brand-soft/40 p-12 text-center">
+            <h2 className="font-display-cond text-3xl text-brand">No items in this category</h2>
+            <p className="mt-2 text-sm text-brand/80">Try switching back to view the full menu.</p>
             <button
               type="button"
               onClick={() => setCategory('All')}
-              className="mt-6 bg-espresso px-6 py-2.5 font-mono text-[11px] tracking-[0.14em] text-[#f5f0e6] uppercase"
+              className="mt-6 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep"
             >
               Reset Filter
             </button>
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((product, idx) => (
+            {filtered.map((product) => (
               <article
                 key={product.id}
-                className="group flex flex-col border border-espresso/14 bg-ivory p-4 transition-all duration-300 hover:border-bronze"
+                className="group overflow-hidden rounded-[26px] border border-brand/20 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_18px_40px_rgba(1,93,230,0.1)]"
               >
-                <div className="relative">
-                  <ArtPlate
-                    mood={moodForCategory(product.category, product.name)}
-                    variant="rect"
-                    indexLabel={`NO. ${String(idx + 1).padStart(2, '0')}`}
-                    className="aspect-[4/3] w-full transition-transform duration-500 ease-[var(--ease-palace)] group-hover:scale-[1.012]"
+                <div className="relative aspect-square w-full overflow-hidden bg-brand-tint">
+                  <Image
+                    src={product.image}
+                    alt={product.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105"
                   />
                   {product.isNew && (
-                    <span className="absolute top-3 left-3 bg-gold px-2.5 py-1 font-mono text-[9px] font-medium tracking-[0.16em] text-obsidian uppercase">
-                      Seasonal
+                    <span className="absolute top-4 left-4 rounded-full bg-brand px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
+                      New
                     </span>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col pt-5">
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-bronze uppercase">
+                <div className="p-6">
+                  <p className="text-[11px] font-bold tracking-[0.14em] text-brand/65 uppercase">
                     {product.category}
                   </p>
-                  <h2 className="font-display-serif mt-1.5 text-[28px] leading-tight text-espresso">
+                  <h2 className="font-display-cond mt-1.5 text-[28px] leading-tight text-brand">
                     {product.name}
                   </h2>
-                  <p className="mt-2 text-[14px] leading-relaxed text-umber">
+                  <p className="mt-2 text-[14px] leading-relaxed text-brand/80">
                     {product.description}
                   </p>
                 </div>

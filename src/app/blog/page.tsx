@@ -1,14 +1,14 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BLOG_POSTS } from '@/data/blog';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
-import { AtelierFooter } from '@/components/layout/AtelierFooter';
-import { AtelierButton } from '@/components/ui/AtelierButton';
-import { ArtPlate } from '@/components/ui/ArtPlate';
+import { FooterStorefront } from '@/components/layout/FooterStorefront';
+import { PillButton } from '@/components/ui/PillButton';
 
 export const metadata = buildPageMetadata({
-  title: 'Journal',
-  description: 'Menu guides, pairing notes, and stories from Qasr Laban.',
+  title: 'Blog',
+  description: 'Menu guides, pairing ideas, and stories behind our chilled laban dessert craft.',
   path: '/blog',
 });
 
@@ -16,51 +16,56 @@ export default function BlogPage() {
   const featured = BLOG_POSTS[0];
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Journal', path: '/blog' },
+    { name: 'Blog', path: '/blog' },
   ]);
 
   return (
     <>
       <PageHero
-        eyebrow="Guides & Stories"
-        title="The Journal"
-        subtitle="Notes on chilled milk puddings, flavour pairings, and late-night dessert culture."
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Journal' }]}
+        eyebrow="GUIDES & FLAVOURS"
+        title="OUR BLOG"
+        subtitle="Menu guides, flavour picks and where to find Qasr Laban."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]}
       />
 
-      <section className="bg-alabaster py-16 text-espresso md:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           {featured && (
-            <article className="grid grid-cols-1 border border-espresso/14 bg-ivory lg:grid-cols-12">
-              <Link href={`/blog/${featured.slug}`} className="lg:col-span-6">
-                <ArtPlate
-                  mood="saffron"
-                  variant="rect"
-                  indexLabel={`FEATURED · ${featured.eyebrow.toUpperCase()}`}
-                  title={featured.title}
-                  className="aspect-[16/10] h-full w-full lg:aspect-auto lg:min-h-[420px]"
+            <article className="grid grid-cols-1 overflow-hidden rounded-[32px] border border-brand/20 bg-brand text-white shadow-xl lg:grid-cols-12">
+              <Link
+                href={`/blog/${featured.slug}`}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-brand-soft lg:col-span-7 lg:aspect-auto lg:min-h-[420px]"
+              >
+                <Image
+                  src={featured.coverImage}
+                  alt={featured.coverAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </Link>
-              <div className="flex flex-col justify-between p-8 md:p-12 lg:col-span-6">
+              <div className="on-blue flex flex-col justify-between p-8 md:p-12 lg:col-span-5">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-bronze uppercase">
+                  <span className="inline-flex rounded-full border border-white/35 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] uppercase">
                     Featured · {featured.eyebrow}
-                  </p>
-                  <h2 className="font-display-serif mt-4 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.06] text-espresso">
-                    <Link href={`/blog/${featured.slug}`} className="hover:text-bronze">
+                  </span>
+                  <h2 className="font-display-cond mt-5 text-4xl leading-[1.03] text-white md:text-[46px]">
+                    <Link href={`/blog/${featured.slug}`} className="hover:underline">
                       {featured.title}
                     </Link>
                   </h2>
-                  <p className="mt-4 text-[16px] leading-[1.7] text-umber">{featured.excerpt}</p>
+                  <p className="mt-4 text-[16px] leading-relaxed text-white/90">
+                    {featured.excerpt}
+                  </p>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-espresso/12 pt-6">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-umber uppercase">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-6">
+                  <span className="text-xs font-bold tracking-[0.12em] text-white/80 uppercase">
                     {featured.readTime}
                   </span>
-                  <AtelierButton href={`/blog/${featured.slug}`} tone="dark">
-                    Read Guide
-                  </AtelierButton>
+                  <PillButton href={`/blog/${featured.slug}`} variant="white">
+                    Read Story
+                  </PillButton>
                 </div>
               </div>
             </article>
@@ -68,7 +73,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <AtelierFooter />
+      <FooterStorefront />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}

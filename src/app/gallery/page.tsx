@@ -1,11 +1,12 @@
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 import { GalleryGridLightbox } from '@/components/interactive/GalleryGridLightbox';
-import { AtelierFooter } from '@/components/layout/AtelierFooter';
+import { FooterStorefront } from '@/components/layout/FooterStorefront';
 
 export const metadata = buildPageMetadata({
-  title: 'Lookbook',
-  description: 'Editorial dessert mood plates and atelier archive from Qasr Laban.',
+  title: 'Gallery',
+  description:
+    'Explore dessert moments, cobalt storefronts, and chilled thick shakes inside our interactive gallery.',
   path: '/gallery',
 });
 
@@ -18,13 +19,13 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Visual Archive"
-        title="Lookbook"
-        subtitle="Click any plate to inspect full-screen. Use arrow keys or Escape to navigate."
+        eyebrow="Visual Moments"
+        title="Our Gallery"
+        subtitle="A curated look at layered textures, vibrant counter glow, and celebratory sharing boxes."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
       />
       <GalleryGridLightbox />
-      <AtelierFooter />
+      <FooterStorefront />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}

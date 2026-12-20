@@ -13,15 +13,15 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0f1412',
-          color: '#dfb15b',
-          border: '18px solid #dfb15b',
-          fontSize: 220,
-          fontWeight: 600,
-          fontFamily: 'Georgia, serif',
+          background: '#015de6',
+          borderRadius: 120,
+          color: '#ffffff',
+          fontSize: 240,
+          fontWeight: 900,
+          fontFamily: 'sans-serif',
         }}
       >
-        Q
+        QL
       </div>
     ),
     { ...size }
