@@ -1,58 +1,42 @@
 import { Suspense } from 'react';
-import Image from 'next/image';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 import { ProductsCatalog } from '@/components/interactive/ProductsCatalog';
-import { FooterCompact } from '@/components/layout/FooterCompact';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { AtelierFooter } from '@/components/layout/AtelierFooter';
 
 export const metadata = buildPageMetadata({
-  title: 'Our Menu',
+  title: 'The Menu',
   description:
-    'Browse 27 chilled laban desserts, Koshari bowls, Louah slabs, Qashtutah cakes, and thick shakes by category.',
+    'Browse 26 chilled milk puddings, Koshari bowls, soaked cakes, Louah slabs, and thick shakes.',
   path: '/products',
 });
 
 export default function ProductsPage() {
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Our Products', path: '/products' },
+    { name: 'Menu', path: '/products' },
   ]);
 
   return (
     <>
-      <section className="on-blue relative flex min-h-[340px] items-end overflow-hidden bg-brand pt-36 pb-14 text-white md:min-h-[400px] md:pb-16">
-        <Image
-          src="/images/real/hero.png"
-          alt="Qasr Laban menu hero spread"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#015de6]/85 via-[#015de6]/30 to-transparent"
-        />
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 md:px-10">
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Our Products' }]} variant="dark" />
-          <h1
-            className="font-display-cond leading-[0.98] text-white"
-            style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)' }}
-          >
-            Our Menu
-          </h1>
-          <p className="mt-3 max-w-xl text-[17px] text-white/90">
-            Signature layered puddings, soaked cakes, crisp pastry bowls, and cold-spun thick
-            shakes crafted daily.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The Cold Counter"
+        title="Our Menu"
+        subtitle="Layered milk puddings, soaked cocoa sponges, crisp kunafa bowls, and thick shakes — available for dine-in, takeaway, Swiggy, and Zomato."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Menu' }]}
+      />
 
-      <Suspense fallback={<div className="mx-auto max-w-[1280px] px-5 py-20 text-brand">Loading menu…</div>}>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-[1380px] px-5 py-20 font-mono text-xs text-umber uppercase">
+            Loading menu…
+          </div>
+        }
+      >
         <ProductsCatalog />
       </Suspense>
 
-      <FooterCompact />
+      <AtelierFooter />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}

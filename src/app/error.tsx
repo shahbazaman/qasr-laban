@@ -1,37 +1,24 @@
 'use client';
 
-import { useEffect } from 'react';
-import { PillButton } from '@/components/ui/PillButton';
+import { AtelierButton } from '@/components/ui/AtelierButton';
 
-export default function ErrorBoundary({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => {
-    console.error('Route error boundary:', error);
-  }, [error]);
-
+export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <section className="flex min-h-[72vh] flex-col items-center justify-center bg-white px-5 pt-32 pb-20 text-center md:px-10">
-      <p className="text-xs font-bold tracking-[0.16em] text-danger uppercase">
-        Something went wrong
-      </p>
-      <h1 className="font-display-cond mt-3 text-5xl text-brand md:text-6xl">
-        Unexpected Hiccup
+    <section className="flex min-h-[72vh] flex-col items-center justify-center bg-obsidian px-5 py-24 text-center text-[#f5f0e6]">
+      <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">Unexpected Error</p>
+      <h1 className="font-display-serif mt-4 text-4xl text-[#f5f0e6] md:text-6xl">
+        Something went sideways.
       </h1>
-      <p className="mt-4 max-w-md text-[16px] text-brand/85">
-        We hit a snag loading this page. Try refreshing the view or return home.
+      <p className="mt-3 max-w-md text-[15px] text-linen">
+        Please try reloading this page or return to the homepage.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <PillButton onClick={reset} variant="blue">
+        <AtelierButton onClick={reset} tone="gold">
           Try Again
-        </PillButton>
-        <PillButton href="/" variant="outline">
-          Go Home
-        </PillButton>
+        </AtelierButton>
+        <AtelierButton href="/" tone="ghost-dark">
+          Back Home
+        </AtelierButton>
       </div>
     </section>
   );

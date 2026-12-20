@@ -13,14 +13,15 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#015de6',
-          color: '#ffffff',
-          fontSize: 84,
-          fontWeight: 900,
-          fontFamily: 'sans-serif',
+          background: '#0f1412',
+          color: '#dfb15b',
+          border: '6px solid #dfb15b',
+          fontSize: 82,
+          fontWeight: 600,
+          fontFamily: 'Georgia, serif',
         }}
       >
-        QL
+        Q
       </div>
     ),
     { ...size }

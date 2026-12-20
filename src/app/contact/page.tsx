@@ -1,125 +1,114 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, Instagram } from 'lucide-react';
 import { SITE } from '@/data/site';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
-import { FooterCompact } from '@/components/layout/FooterCompact';
-import { PillButton } from '@/components/ui/PillButton';
-import { SocialIcon } from '@/components/ui/SocialIcons';
+import { AtelierFooter } from '@/components/layout/AtelierFooter';
+import { AtelierButton } from '@/components/ui/AtelierButton';
 import { FeedbackModal } from '@/components/interactive/FeedbackModal';
 
 export const metadata = buildPageMetadata({
-  title: 'Contact Us',
+  title: 'Contact',
   description:
-    'Get in touch with Qasr Laban HQ for general enquiries, feedback, or franchise partnerships.',
+    'Reach Qasr Laban via central helpline +91 77361 71519, Official Instagram, or visit our Kondotty flagship.',
   path: '/contact',
 });
 
 export default function ContactPage() {
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Contact Us', path: '/contact' },
+    { name: 'Contact', path: '/contact' },
   ]);
 
   return (
     <>
       <PageHero
-        eyebrow="Talk to Us"
+        eyebrow="Talk to the House"
         title="Get in Touch"
-        subtitle="Reach Qasr Laban's central helpline (+91 77361 71519), follow our Official Instagram, or order via dine-in, takeaway, Swiggy, and Zomato."
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]}
+        subtitle="Central helpline +91 77361 71519, Qasr Laban Official Instagram, or order via dine-in, takeaway, Swiggy, and Zomato."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
       />
 
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-5 md:px-10 lg:grid-cols-12">
-          {/* Left: HQ Contact Details */}
+      <section className="bg-alabaster py-16 text-espresso md:py-24">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-8 px-5 md:px-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
-            <h2 className="font-display-cond text-4xl text-brand md:text-5xl">Talk to Us</h2>
+            <h2 className="font-display-serif text-4xl text-espresso md:text-5xl">
+              Direct lines
+            </h2>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl border border-brand/25 bg-white p-6">
-                <MapPin className="h-5 w-5 text-brand" aria-hidden="true" />
-                <h3 className="mt-3 text-xs font-bold tracking-[0.12em] text-brand/70 uppercase">
-                  Headquarters
+              <div className="border border-espresso/14 bg-ivory p-6">
+                <MapPin className="h-5 w-5 text-bronze" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mt-4 font-mono text-[10px] tracking-[0.18em] text-bronze uppercase">
+                  Flagship Lounge (No. 01)
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-brand">{SITE.hqAddress}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-espresso">{SITE.hqAddress}</p>
+                <p className="mt-1 font-mono text-[11px] text-umber">12:30 PM – 12:30 AM</p>
               </div>
-              <div className="rounded-3xl border border-brand/25 bg-white p-6">
-                <Phone className="h-5 w-5 text-brand" aria-hidden="true" />
-                <h3 className="mt-3 text-xs font-bold tracking-[0.12em] text-brand/70 uppercase">
+
+              <div className="border border-espresso/14 bg-ivory p-6">
+                <Phone className="h-5 w-5 text-bronze" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mt-4 font-mono text-[10px] tracking-[0.18em] text-bronze uppercase">
                   Central Helpline
                 </h3>
                 <a
                   href={SITE.phoneHref}
-                  className="mt-2 block text-[15px] font-semibold text-brand hover:underline"
+                  className="mt-2 block font-mono text-[15px] font-medium text-espresso hover:text-bronze hover:underline"
                 >
                   {SITE.phoneDisplay}
                 </a>
-                <h3 className="mt-4 flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-brand/70 uppercase">
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  Email
+                <h3 className="mt-5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-bronze uppercase">
+                  <Mail className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Email</span>
                 </h3>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="mt-1 block text-[15px] font-semibold text-brand hover:underline"
+                  className="mt-1 block text-[14px] text-espresso hover:text-bronze hover:underline"
                 >
                   {SITE.email}
                 </a>
               </div>
             </div>
 
-            {/* Action buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <PillButton href={SITE.whatsappHref} variant="blue" external>
-                WhatsApp Enquiry
-              </PillButton>
+              <AtelierButton href={SITE.whatsappHref} tone="dark" external>
+                WhatsApp Helpline
+              </AtelierButton>
+              <AtelierButton href={SITE.instagramUrl} tone="ghost-light" external>
+                <Instagram className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                Official Instagram
+              </AtelierButton>
               <FeedbackModal />
-            </div>
-
-            <div className="flex items-center gap-3 pt-2">
-              {SITE.socials.map((s) => (
-                <a
-                  key={s.key}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/30 text-brand transition-colors hover:bg-brand hover:text-white"
-                >
-                  <SocialIcon name={s.key} className="h-5 w-5" />
-                </a>
-              ))}
             </div>
           </div>
 
-          {/* Right: Franchise Enquiries Card */}
           <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-brand bg-brand-soft/45 p-8 md:p-10">
+            <div className="flex h-full flex-col justify-between border border-gold/30 bg-obsidian p-8 text-[#f5f0e6] md:p-10">
               <div>
-                <p className="text-xs font-bold tracking-[0.14em] text-brand/75 uppercase">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">
                   Expansion
                 </p>
-                <h2 className="font-display-cond mt-2 text-4xl leading-none text-brand">
-                  Franchise Enquiries
+                <h2 className="font-display-serif mt-3 text-[38px] leading-[1.04]">
+                  Bring Qasr Laban to your city.
                 </h2>
-                <p className="mt-4 text-[16px] leading-relaxed text-brand/88">
-                  Interested in bringing our cobalt dessert counter to your city or shopping mall?
-                  Complete the structured four-step application form for a faster review.
+                <p className="mt-4 text-[15px] leading-relaxed text-linen">
+                  Partner with our 30+ outlet network across Kerala and Tamil Nadu. Submit your
+                  site and city details through our structured enquiry form.
                 </p>
               </div>
               <div className="mt-8">
-                <PillButton href="/franchise#enquiry" variant="blue">
-                  Open Franchise Form
-                </PillButton>
+                <AtelierButton href="/franchise#enquiry" tone="gold">
+                  Open Partner Form
+                </AtelierButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Embed */}
-      <section className="bg-white pb-20 md:pb-24">
-        <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-          <h2 className="font-display-cond mb-5 text-4xl text-brand">Find Us</h2>
-          <div className="overflow-hidden rounded-[28px] border border-brand/25 bg-brand-soft">
+      <section className="bg-alabaster pb-20 md:pb-24">
+        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
+          <h2 className="font-display-serif mb-5 text-4xl text-espresso">Find Kondotty</h2>
+          <div className="overflow-hidden border border-espresso/14 bg-ivory">
             <iframe
               title="Qasr Laban Kondotty map location"
               src={SITE.mapEmbedUrl}
@@ -131,7 +120,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <FooterCompact />
+      <AtelierFooter />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}

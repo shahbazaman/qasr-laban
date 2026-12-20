@@ -1,21 +1,9 @@
 {
-  "name": "Qasr Laban",
+  "name": "Qasr Laban Atelier",
   "short_name": "Qasr Laban",
   "description": "Qasr Laban is an Egyptian-inspired dessert chain with 30+ outlets across Kerala and Tamil Nadu offering dine-in, takeaway, and delivery through Swiggy and Zomato.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#015de6",
-  "icons": [
-    {
-      "src": "/icons/icon.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/apple-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#0f1412",
+  "theme_color": "#dfb15b"
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Big_Shoulders, Bricolage_Grotesque, Public_Sans } from 'next/font/google';
+import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SITE } from '@/data/site';
 import {
@@ -11,33 +11,32 @@ import {
 import { Header } from '@/components/layout/Header';
 import { AnalyticsGate } from '@/components/layout/AnalyticsGate';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
-import { Preloader } from '@/components/motion/Preloader';
-import { CustomCursor } from '@/components/motion/CustomCursor';
 import { SkipLink } from '@/components/ui/SkipLink';
 
-const bigShoulders = Big_Shoulders({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-big-shoulders',
-  display: 'swap',
-});
-
-const publicSans = Public_Sans({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-public-sans',
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
-const bricolage = Bricolage_Grotesque({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-bricolage',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#015de6',
+  themeColor: '#0f1412',
   width: 'device-width',
   initialScale: 1,
 };
@@ -45,15 +44,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
-    template: `%s | ${SITE.name}`,
+    default: `${SITE.name} — Egyptian-Inspired Dessert Lounges in Kerala & Tamil Nadu`,
+    template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
   manifest: '/manifest.webmanifest',
-  icons: {
-    icon: '/icons/icon.png',
-    apple: '/icons/apple-icon.png',
-  },
   robots: isPreviewDeployment()
     ? { index: false, follow: false, nocache: true }
     : { index: true, follow: true },
@@ -61,15 +56,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: SITE.locale,
     siteName: SITE.name,
-    title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
+    title: `${SITE.name} — Egyptian-Inspired Dessert Lounges`,
     description: SITE.description,
-    images: [{ url: '/images/real/opengraph-image.jpg', width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE.name} | Laban Desserts, Cakes & Thick Shakes in India`,
+    title: `${SITE.name} — Egyptian-Inspired Dessert Lounges`,
     description: SITE.description,
-    images: ['/images/real/opengraph-image.jpg'],
   },
 };
 
@@ -84,13 +77,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${publicSans.variable} ${bricolage.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-paper font-sans text-brand antialiased">
+      <body className="min-h-screen bg-alabaster font-sans text-espresso antialiased">
         <SkipLink />
-        <Preloader />
         <SmoothScroll />
-        <CustomCursor />
         <Header />
         <main id="main-content" className="animate-page-in">
           {children}
